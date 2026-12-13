@@ -5,7 +5,9 @@ import os
 from pathlib import Path
 import sys
 
-from .compare import ComparisonError, compare
+from .compare import ComparisonError, compare, stats
+from .exports import write_export
+from .performance import RatesError, load_rates
 from .dataset import load_dataset, manifest_digest
 from .metadata import MetadataError, load_metadata
 from .providers import Ollama, LlamaCpp
@@ -23,12 +25,20 @@ def main(argv=None):
     offline.add_argument('dataset', type=Path)
     offline.add_argument('report', type=Path)
     offline.add_argument('--out', required=True, type=Path)
+    metrics = commands.add_parser('stats', help='summarize saved timings and usage offline')
+    metrics.add_argument('dataset', type=Path)
+    metrics.add_argument('report', type=Path)
+    metrics.add_argument('--rates', type=Path, help='optional dated USD rate card')
+    metrics.add_argument('--out', required=True, type=Path)
     pair = commands.add_parser('compare', help='compare two saved runs offline against a baseline dataset')
     pair.add_argument('dataset', type=Path)
     pair.add_argument('baseline', type=Path)
     pair.add_argument('candidate', type=Path)
     pair.add_argument('--by', required=True, choices=['model', 'prompt', 'configuration'])
     pair.add_argument('--out', required=True, type=Path)
+    pair.add_argument('--format', choices=['json', 'csv', 'items-csv', 'markdown'], default='json')
+    pair.add_argument('--baseline-rates', type=Path)
+    pair.add_argument('--candidate-rates', type=Path)
     evaluate = commands.add_parser('run', help='make one model request per dataset item')
     evaluate.add_argument('dataset', type=Path)
     evaluate.add_argument('--provider', choices=['ollama', 'llama-cpp', 'openai'], default='ollama')
@@ -52,8 +62,12 @@ def main(argv=None):
                 receipt['reproducibility_sha256'] = manifest_digest(metadata)
             print(json.dumps(receipt))
             return 0
-        if args.command == 'compare':
-            report = compare(dataset, args.baseline.read_bytes(), args.candidate.read_bytes(), args.by)
+        if args.command == 'stats':
+            report = stats(dataset, args.report.read_bytes(), load_rates(args.rates))
+        elif args.command == 'compare':
+            report = compare(dataset, args.baseline.read_bytes(), args.candidate.read_bytes(), args.by,
+                             baseline_rates=load_rates(args.baseline_rates),
+                             candidate_rates=load_rates(args.candidate_rates))
             if args.by == 'model' and report['configuration_changed']:
                 print('Recorded configuration also differs. Interpret as a system comparison.', file=sys.stderr)
         elif args.command == 'rescore':
@@ -74,16 +88,23 @@ def main(argv=None):
         # Reserve output before inference; never overwrite a previous run.
         args.out.parent.mkdir(parents=True, exist_ok=True)
         fd = os.open(args.out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        with os.fdopen(fd, 'w', encoding='utf-8') as target:
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='') as target:
             if args.command == 'run':
                 report = run(dataset, provider, max_requests=args.max_requests, metadata=metadata)
-            json.dump(report, target, indent=2, ensure_ascii=False, allow_nan=False)
-            target.write('\n')
+            if args.command == 'compare' and args.format != 'json':
+                write_export(report, args.format, target)
+            else:
+                json.dump(report, target, indent=2, ensure_ascii=False, allow_nan=False)
+                target.write('\n')
+        if args.command == 'stats':
+            perf = report['performance']
+            print(json.dumps(perf))
+            return int(perf['ok'] != perf['attempts'])
         print(json.dumps(report['summary']))
         if args.command == 'compare':
             return int(any(sum(counts.values()) for counts in report['failures'].values()))
         return 1 if any(row['status'] != 'ok' for row in report['rows']) else 0
-    except (ComparisonError, MetadataError, OpenAIConfigurationError) as exc:
+    except (ComparisonError, MetadataError, RatesError, OpenAIConfigurationError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     except (OSError, ValueError, TypeError):

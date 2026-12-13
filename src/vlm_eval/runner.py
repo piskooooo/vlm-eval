@@ -5,6 +5,7 @@ from http.client import HTTPException
 from uuid import uuid4
 
 from .dataset import manifest_digest, parse_json
+from .performance import summarize
 from .metadata import validate_metadata
 from .scoring import TruthField, TruthState, score_exact, score_truth_field
 from . import __version__
@@ -112,5 +113,6 @@ def run(dataset, provider, *, max_requests=None, metadata=None):
             'wall_seconds': time.perf_counter() - started, 'provider_metrics': usage,
         })
     finish_summary(report['summary'])
+    report['performance'] = summarize(report)
     report['finished_at'] = datetime.now(timezone.utc).isoformat()
     return report

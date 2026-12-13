@@ -3,6 +3,7 @@ import json
 
 from . import __version__
 from .dataset import digest, parse_json, text
+from .performance import summarize
 from .metadata import MetadataError
 from .rescore import validate_run
 from .runner import SCORING, score_row
@@ -12,7 +13,7 @@ class ComparisonError(ValueError):
     """Fixed messages safe for the CLI, without dataset or provider values."""
 
 
-def _read(dataset, source, allow_prompt_change=False):
+def _read(dataset, source, rates, allow_prompt_change=False):
     report = parse_json(source)
     if not isinstance(report, dict) or not text(report.get('prompt')):
         raise ComparisonError('expected a run with a prompt')
@@ -33,6 +34,7 @@ def _read(dataset, source, allow_prompt_change=False):
         raise ComparisonError('different ground truth')
     config = {k: v for k, v in provider.items() if k != 'model'}
     identity = {
+        'performance': summarize(report, rates),
         'run_id': report['run_id'], 'source_sha256': digest(source),
         'manifest_sha256': report['dataset']['manifest_sha256'],
         'prompt_sha256': digest(report['prompt'].encode()),
@@ -52,9 +54,14 @@ def _transition(before, after):
     return 'gain' if after['pass'] else 'both_fail'
 
 
-def compare(dataset, baseline, candidate, by):
-    left, old, first = _read(dataset, baseline)
-    right, new, second = _read(dataset, candidate, allow_prompt_change=by == 'prompt')
+def stats(dataset, source, rates=None):
+    identity, _, _ = _read(dataset, source, rates)
+    return {'stats_schema_version': 1, 'tool_version': __version__, **identity}
+
+
+def compare(dataset, baseline, candidate, by, *, baseline_rates=None, candidate_rates=None):
+    left, old, first = _read(dataset, baseline, baseline_rates)
+    right, new, second = _read(dataset, candidate, candidate_rates, allow_prompt_change=by == 'prompt')
     differences = sorted(key for key in (first.keys() | second.keys()) - {'schema_version'}
                          if first.get(key) != second.get(key))
     changed = bool(differences) or left['configuration_sha256'] != right['configuration_sha256']

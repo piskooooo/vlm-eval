@@ -23,3 +23,5 @@ jobs:
       - run: vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/prompt.json --by prompt --out runs/prompt.json
       - run: vlm-eval validate examples/shapes/dataset.json --metadata examples/metadata.json
       - run: vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/configuration.json --by configuration --out runs/configuration.json
+      - run: vlm-eval stats examples/shapes/dataset.json docs/reports/shapes-openai-2026-10-30.json --rates examples/fictional-rates.json --out runs/stats.json
+      - run: vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/model.json --by model --format markdown --out runs/model.md

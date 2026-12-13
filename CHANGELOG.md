@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased (0.5.0.dev0)
+
+- Report serial client latency percentiles, throughput and token totals. Recompute
+  them offline for saved runs with `stats`.
+- Estimate token costs offline with optional dated, model-specific USD rates.
+- Export paired comparisons as field CSV, item CSV or Markdown alongside the
+  existing default JSON format.
+
 ## 0.4.0 — 2026-12-12
 
 - Record optional model and projector hashes, quantization, hardware and inference

@@ -194,6 +194,87 @@ item IDs and outcomes. Review identifiers before sharing. Exit 0 means both runs
 had only successful responses, 1 means the comparison includes response or request
 failures, and 2 means invalid input or an output error. Existing files are preserved.
 
+## Analyze performance offline
+
+New runs include a `performance` section. To analyze an existing v1 run, use
+`stats DATASET REPORT --out FILE` with the original dataset and images. This
+checks the run evidence and recomputes measurements from the saved rows.
+No model calls or credentials are needed.
+
+```sh
+.venv/bin/vlm-eval stats examples/shapes/dataset.json docs/reports/shapes-openai-2026-10-30.json --out runs/stats.json
+```
+
+The included run has three attempts, about 3.434 seconds of summed client time,
+483 input tokens and 54 output tokens. Three samples illustrate the format only.
+
+| JSON field | Interpretation |
+|---|---|
+| `latency_seconds` | Minimum, mean, maximum and nearest-rank p50, p90, p95 and p99 of valid per-item wall times. Rank is the ceiling of percentile × sample count. |
+| `attempts_per_second` | Attempts divided by summed per-item seconds, including failures. |
+| `ok_per_second` | Usable responses divided by the same elapsed time. Wrong answers can still be usable. |
+| `output_tokens_per_second` | All reported output tokens divided by the same elapsed time. Includes input processing, network and scoring time. |
+
+These measure a serial client workload. They do not isolate model decoding or
+measure concurrent server capacity. No warmup is discarded. Compare like workloads,
+hardware and server state. If any duration is missing or invalid, `timed_rows`
+shows coverage and throughput is null. A zero total also produces null throughput.
+Missing token data makes the corresponding total and dependent rates null.
+The CLI exits 1 after writing results if any original response failed.
+
+### Estimate token costs with your own rates
+
+The [example rates](examples/fictional-rates.json) are **fictional**. The following
+calculation illustrates the arithmetic with the saved shapes run.
+
+```sh
+.venv/bin/vlm-eval stats examples/shapes/dataset.json docs/reports/shapes-openai-2026-10-30.json --rates examples/fictional-rates.json --out runs/estimate.json
+```
+
+The example yields USD 0.001236 from (483 × 2 + 54 × 5) / 1,000,000.
+For your own runs, copy the file and supply the applicable date (`YYYY-MM-DD`),
+exact requested model and interface from the report, and nonnegative USD rates
+per million tokens as quoted decimals (up to nine digits on each side of the
+decimal point). Cards are UTF-8 JSON up to 16 KiB. Keep one card per pricing
+schedule. The date is recorded without automatic lookup or date matching.
+
+- Input and output counts come from OpenAI Responses, llama.cpp chat or Ollama
+  chat metrics. A flat input rate covers all input tokens by default. Supply
+  `cached_input_usd_per_million` only when separate cached counts are available.
+  Cached tokens are then subtracted from regular input. Reasoning tokens already
+  included in output are counted once.
+- Cost includes failed responses with usable usage data. A missing or inconsistent
+  count can leave an attempt unpriced. Check `priced_rows` and `unpriced_rows`.
+  `estimated_usd` is null unless every attempt is priced. `known_subtotal_usd`
+  covers priced rows only and is null if none qualify. Amounts are decimal strings.
+- Estimates omit separate fees, discounts, taxes, hardware and electricity.
+  They cannot establish actual charges or cap spending. No rates are bundled as
+  defaults. Omit the rate flags to leave cost out of the report.
+
+## Export comparisons
+
+After generating the [paired examples](#compare-two-runs-offline), choose one
+format per output. The default JSON retains both performance summaries, full
+paired outcomes and source identities.
+
+```sh
+.venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/model.json --by model --format csv --out runs/fields.csv
+.venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/model.json --by model --format items-csv --out runs/items.csv
+.venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/model.json --by model --format markdown --out runs/overview.md
+```
+
+Use `csv` for one row per field with accuracy and run metrics, `items-csv` for
+individual transitions and statuses, or `markdown` for a short report. CSV
+accuracy rates and deltas are fractions. Markdown shows percentage-point changes.
+Pass `--baseline-rates FILE` and/or `--candidate-rates FILE` to price either
+side independently. Item CSV contains no aggregate metrics. Blank CSV values
+and Markdown dashes indicate unavailable values.
+
+Exported identifiers may be private. Review files before sharing. CSV text
+starting with a formula marker receives an apostrophe prefix. Import identifiers
+as text to preserve leading zeros. Synthetic example timings reflect local
+fixture execution only.
+
 ## Configure
 
 Ollama defaults to `http://127.0.0.1:11434`; llama.cpp defaults to
@@ -265,8 +346,8 @@ one request/response failed, 2 means input/configuration/output setup failed.
 An interrupted run can leave an empty/incomplete output file; there is no resume.
 
 Local inference has hardware/electricity costs. An authenticated hosted endpoint
-may charge for requests, including failures. This tool neither estimates nor
-limits monetary cost, downloads models, nor manages provider billing.
+may charge for requests, including failures. Offline estimates do not
+limit spending. The evaluator never downloads models or manages billing.
 
 ## Dataset format
 
@@ -331,6 +412,7 @@ report.json
   reproducibility, reproducibility_sha256 (optional)
   rows[]: id, image paths/hashes, truth, raw response, parsed prediction,
           status, field scores, measured wall_seconds, provider_metrics
+  performance: serial timing and usage summary (since 0.5.0)
   summary: per-field pass/fail/skip/rate
 ```
 
@@ -339,7 +421,7 @@ model identifier when present. llama.cpp prompt/completion/total token counts an
 copied only when supplied as nonnegative integers; they are provider-reported, not
 independently measured. Client wall time includes request and scoring overhead.
 OpenAI usage includes reported input/output/total tokens and cached/reasoning
-tokens when supplied; invalid usage types are omitted. No cost is inferred.
+tokens when supplied; invalid usage types are omitted. Cost estimates require explicit rates.
 OpenAI `raw` is an allowlisted inference record: output/refusal text, response ID,
 returned model, status and usage. It excludes error bodies, input echoes,
 annotations and unrelated API metadata. Other providers retain their native raw
@@ -430,7 +512,7 @@ optional three-image live smoke command (do not run until you authorize charges)
 **API usage can incur charges. Request and output-token limits are not a guaranteed
 dollar spending cap.** Image/input tokens also cost money, model prices vary, and
 reasoning may consume the output allowance. Incomplete responses are recorded as
-failures, not silently retried. This tool does not estimate cost or manage billing.
+failures, not silently retried. Offline estimates do not manage billing.
 
 Authentication/rate-limit/transport failures use `request_error`; refusals,
 incomplete responses and malformed structured output use `invalid_response`.
