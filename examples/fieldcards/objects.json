@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "version": "1",
+  "dataset_id": "fieldcards-objects",
+  "prompt": "Identify object (mug, bottle, pencil, bag or book) and color (main body, basic English color). Return only a JSON object with keys object, color. Each value must be a string or null if unreadable.",
+  "items": [
+    {
+      "id": "011",
+      "images": [
+        "011.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "mug"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      }
+    },
+    {
+      "id": "012",
+      "images": [
+        "012.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bottle"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      }
+    },
+    {
+      "id": "013",
+      "images": [
+        "013.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "book"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      }
+    },
+    {
+      "id": "014",
+      "images": [
+        "014.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "pencil"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      }
+    },
+    {
+      "id": "015",
+      "images": [
+        "015.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bag"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      }
+    },
+    {
+      "id": "016",
+      "images": [
+        "016.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "book"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      }
+    },
+    {
+      "id": "017",
+      "images": [
+        "017.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "mug"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      }
+    },
+    {
+      "id": "018",
+      "images": [
+        "018.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bag"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      }
+    },
+    {
+      "id": "019",
+      "images": [
+        "019.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bottle"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      }
+    },
+    {
+      "id": "020",
+      "images": [
+        "020.png"
+      ],
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "pencil"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      }
+    }
+  ]
+}

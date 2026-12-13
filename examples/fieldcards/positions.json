@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "version": "1",
+  "dataset_id": "fieldcards-positions",
+  "prompt": "Give direction of the circle relative to the square (left, right, above or below) and color of the circle in basic English. Return only a JSON object with keys direction, color. Each value must be a string or null if unreadable.",
+  "items": [
+    {
+      "id": "041",
+      "images": [
+        "041.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "left"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      }
+    },
+    {
+      "id": "042",
+      "images": [
+        "042.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "above"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      }
+    },
+    {
+      "id": "043",
+      "images": [
+        "043.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "below"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      }
+    },
+    {
+      "id": "044",
+      "images": [
+        "044.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "right"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      }
+    },
+    {
+      "id": "045",
+      "images": [
+        "045.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "above"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      }
+    },
+    {
+      "id": "046",
+      "images": [
+        "046.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "left"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      }
+    },
+    {
+      "id": "047",
+      "images": [
+        "047.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "right"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      }
+    },
+    {
+      "id": "048",
+      "images": [
+        "048.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "below"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      }
+    },
+    {
+      "id": "049",
+      "images": [
+        "049.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "right"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      }
+    },
+    {
+      "id": "050",
+      "images": [
+        "050.png"
+      ],
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "above"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      }
+    }
+  ]
+}

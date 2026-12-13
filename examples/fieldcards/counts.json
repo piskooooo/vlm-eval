@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "version": "1",
+  "dataset_id": "fieldcards-counts",
+  "prompt": "Count circles and squares separately. Ignore triangles. Use decimal digits, including zero. Return only a JSON object with keys circles, squares. Each value must be a string or null if unreadable.",
+  "items": [
+    {
+      "id": "031",
+      "images": [
+        "031.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "3"
+        },
+        "squares": {
+          "state": "value",
+          "value": "2"
+        }
+      }
+    },
+    {
+      "id": "032",
+      "images": [
+        "032.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "1"
+        },
+        "squares": {
+          "state": "value",
+          "value": "5"
+        }
+      }
+    },
+    {
+      "id": "033",
+      "images": [
+        "033.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "0"
+        },
+        "squares": {
+          "state": "value",
+          "value": "4"
+        }
+      }
+    },
+    {
+      "id": "034",
+      "images": [
+        "034.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "6"
+        },
+        "squares": {
+          "state": "value",
+          "value": "1"
+        }
+      }
+    },
+    {
+      "id": "035",
+      "images": [
+        "035.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "2"
+        },
+        "squares": {
+          "state": "value",
+          "value": "3"
+        }
+      }
+    },
+    {
+      "id": "036",
+      "images": [
+        "036.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "4"
+        },
+        "squares": {
+          "state": "value",
+          "value": "0"
+        }
+      }
+    },
+    {
+      "id": "037",
+      "images": [
+        "037.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "5"
+        },
+        "squares": {
+          "state": "value",
+          "value": "4"
+        }
+      }
+    },
+    {
+      "id": "038",
+      "images": [
+        "038.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "2"
+        },
+        "squares": {
+          "state": "value",
+          "value": "6"
+        }
+      }
+    },
+    {
+      "id": "039",
+      "images": [
+        "039.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "7"
+        },
+        "squares": {
+          "state": "value",
+          "value": "2"
+        }
+      }
+    },
+    {
+      "id": "040",
+      "images": [
+        "040.png"
+      ],
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "4"
+        },
+        "squares": {
+          "state": "value",
+          "value": "3"
+        }
+      }
+    }
+  ]
+}

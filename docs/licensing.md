@@ -1,5 +1,7 @@
 # Licensing and redistribution review
 
+[Field Cards v1](../examples/fieldcards/README.md) adds 60 original synthetic PNGs, lettering, labels, prompts and a generator under MIT. Only regeneration uses Pillow. The inventory below describes the initial release.
+
 The owner selected MIT on 2026-10-30. The root LICENSE and package SPDX metadata
 apply MIT to the published project, including the extracted scoring functions.
 The owner subsequently authorized public GitHub publication; the initial release

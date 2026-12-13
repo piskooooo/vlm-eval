@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "version": "1",
+  "dataset_id": "fieldcards-signs",
+  "prompt": "Read word (top line) and code (bottom line, including the hyphen). Return only a JSON object with keys word, code. Each value must be a string or null if unreadable.",
+  "items": [
+    {
+      "id": "021",
+      "images": [
+        "021.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "CEDAR"
+        },
+        "code": {
+          "state": "value",
+          "value": "B-704"
+        }
+      }
+    },
+    {
+      "id": "022",
+      "images": [
+        "022.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "NORTH"
+        },
+        "code": {
+          "state": "value",
+          "value": "R-261"
+        }
+      }
+    },
+    {
+      "id": "023",
+      "images": [
+        "023.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "RIVER"
+        },
+        "code": {
+          "state": "value",
+          "value": "T-819"
+        }
+      }
+    },
+    {
+      "id": "024",
+      "images": [
+        "024.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "HILL"
+        },
+        "code": {
+          "state": "value",
+          "value": "K-093"
+        }
+      }
+    },
+    {
+      "id": "025",
+      "images": [
+        "025.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "WEST"
+        },
+        "code": {
+          "state": "value",
+          "value": "M-417"
+        }
+      }
+    },
+    {
+      "id": "026",
+      "images": [
+        "026.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "MAPLE"
+        },
+        "code": {
+          "state": "value",
+          "value": "D-682"
+        }
+      }
+    },
+    {
+      "id": "027",
+      "images": [
+        "027.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "PARK"
+        },
+        "code": {
+          "state": "value",
+          "value": "F-358"
+        }
+      }
+    },
+    {
+      "id": "028",
+      "images": [
+        "028.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "LAKE"
+        },
+        "code": {
+          "state": "value",
+          "value": "H-925"
+        }
+      }
+    },
+    {
+      "id": "029",
+      "images": [
+        "029.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "PINE"
+        },
+        "code": {
+          "state": "value",
+          "value": "V-146"
+        }
+      }
+    },
+    {
+      "id": "030",
+      "images": [
+        "030.png"
+      ],
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "EAST"
+        },
+        "code": {
+          "state": "value",
+          "value": "X-570"
+        }
+      }
+    }
+  ]
+}

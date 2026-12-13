@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "version": "1",
+  "dataset_id": "fieldcards-uncertainty",
+  "prompt": "Read code from the CODE box and mark (blue shape name). Return null for a blank, covered or missing box. Return only a JSON object with keys code, mark. Each value must be a string or null if unreadable.",
+  "items": [
+    {
+      "id": "051",
+      "images": [
+        "051.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "value",
+          "value": "V71"
+        },
+        "mark": {
+          "state": "value",
+          "value": "square"
+        }
+      }
+    },
+    {
+      "id": "052",
+      "images": [
+        "052.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "absent"
+        },
+        "mark": {
+          "state": "value",
+          "value": "triangle"
+        }
+      }
+    },
+    {
+      "id": "053",
+      "images": [
+        "053.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "unknown"
+        },
+        "mark": {
+          "state": "value",
+          "value": "circle"
+        }
+      }
+    },
+    {
+      "id": "054",
+      "images": [
+        "054.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "not_applicable"
+        },
+        "mark": {
+          "state": "value",
+          "value": "square"
+        }
+      }
+    },
+    {
+      "id": "055",
+      "images": [
+        "055.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "value",
+          "value": "K29"
+        },
+        "mark": {
+          "state": "value",
+          "value": "circle"
+        }
+      }
+    },
+    {
+      "id": "056",
+      "images": [
+        "056.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "value",
+          "value": "D84"
+        },
+        "mark": {
+          "state": "value",
+          "value": "triangle"
+        }
+      }
+    },
+    {
+      "id": "057",
+      "images": [
+        "057.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "unknown"
+        },
+        "mark": {
+          "state": "value",
+          "value": "square"
+        }
+      }
+    },
+    {
+      "id": "058",
+      "images": [
+        "058.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "absent"
+        },
+        "mark": {
+          "state": "value",
+          "value": "circle"
+        }
+      }
+    },
+    {
+      "id": "059",
+      "images": [
+        "059.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "not_applicable"
+        },
+        "mark": {
+          "state": "value",
+          "value": "triangle"
+        }
+      }
+    },
+    {
+      "id": "060",
+      "images": [
+        "060.png"
+      ],
+      "truth": {
+        "code": {
+          "state": "value",
+          "value": "R36"
+        },
+        "mark": {
+          "state": "value",
+          "value": "circle"
+        }
+      }
+    }
+  ]
+}

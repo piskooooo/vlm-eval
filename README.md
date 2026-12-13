@@ -29,6 +29,15 @@ Three-image live smoke evaluations passed using
 [OpenAI GPT-5.4 mini](docs/openai-live-evaluation-2026-10-30.md).
 Ollama remains mock-tested only. These are not general accuracy claims.
 
+## Field Cards
+
+[Try 60 synthetic images](examples/fieldcards/README.md) across six tasks.
+Extract invoice fields, identify objects, read signs, count shapes, compare
+positions or test null handling. Each ten-image set has its own prompt and
+labels. Validation runs offline.
+
+![Example sign reading CEDAR and B-704](examples/fieldcards/021.png)
+
 ## Scope and supported interface
 
 - Python 3.11 or newer. Offline CI runs on Ubuntu with Python 3.11 and 3.13.
