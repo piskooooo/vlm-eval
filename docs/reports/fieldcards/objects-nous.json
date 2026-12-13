@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.6.0.dev0",
+  "run_id": "fieldcards-v1-nous-objects",
+  "dataset": {
+    "id": "fieldcards-objects",
+    "version": "1",
+    "manifest_sha256": "63e4e0057d6b724383deca329f0a5289d939202d3438cedc7be0b0867fca0b81"
+  },
+  "provider": {
+    "interface": "nous-chat",
+    "model": "openai/gpt-5.4-mini",
+    "settings": {
+      "max_tokens": 512,
+      "sampling": "model_default"
+    },
+    "format": "strict-json-schema-string-or-null-v1",
+    "timeout_seconds": 90,
+    "retries": 0,
+    "stream": false,
+    "endpoint_recorded": false
+  },
+  "prompt": "Identify object (mug, bottle, pencil, bag or book) and color (main body, basic English color). Return only a JSON object with keys object, color. Each value must be a string or null if unreadable.",
+  "scoring": "normalized-exact-truth-states-v1",
+  "rows": [
+    {
+      "id": "011",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "mug"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "011.png",
+          "sha256": "6ada318739ae3c169a431a800ae50fc4b6899983c07cb1c324fdcfe95b57f4c1"
+        }
+      ],
+      "prediction": {
+        "object": "mug",
+        "color": "blue"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "mug",
+          "pred": "mug",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "blue",
+          "pred": "blue",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.9751872920023743,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 19,
+        "total_tokens": 468,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "012",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bottle"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "012.png",
+          "sha256": "c09dafd960a2a5efe6a834848ad607f95d3e13aa22355340498f199fa2341eb0"
+        }
+      ],
+      "prediction": {
+        "object": "bottle",
+        "color": "red"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "bottle",
+          "pred": "bottle",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "red",
+          "pred": "red",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.37174704199424,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 19,
+        "total_tokens": 468,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "013",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "book"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "013.png",
+          "sha256": "ec0ab634f238494c2f4292a1f690e45486a77db383d7d48c61d001c584e7c2bd"
+        }
+      ],
+      "prediction": {
+        "object": "book",
+        "color": "green"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "book",
+          "pred": "book",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "green",
+          "pred": "green",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 3.0536142089986242,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 18,
+        "total_tokens": 467,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "014",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "pencil"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "014.png",
+          "sha256": "dea2503658433fa1e6469845605e1ddaf0aaff5537ae373e240a7916df64cc1f"
+        }
+      ],
+      "prediction": {
+        "object": "pencil",
+        "color": "purple"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "pencil",
+          "pred": "pencil",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "purple",
+          "pred": "purple",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 3.0158634999970673,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 19,
+        "total_tokens": 468,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "015",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bag"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "015.png",
+          "sha256": "ca5cad9d7a99815dc703e73c14faf6d03badbbe0e612d12c04c5bbb672ee406b"
+        }
+      ],
+      "prediction": {
+        "object": "bag",
+        "color": "orange"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "bag",
+          "pred": "bag",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "orange",
+          "pred": "orange",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.020212250004988,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 18,
+        "total_tokens": 467,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "016",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "book"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "016.png",
+          "sha256": "8178a79fece60e53de1bf6d7e95d29ccf12ad8c518d34fd67b97b67f00c8aa00"
+        }
+      ],
+      "prediction": {
+        "object": "book",
+        "color": "blue"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "book",
+          "pred": "book",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "blue",
+          "pred": "blue",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.7445304169959854,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 18,
+        "total_tokens": 467,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "017",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "mug"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "017.png",
+          "sha256": "1af1ee0d0b7e3d16ad177f2a60a2a50be7075674342ced4425b7eb2e53740f62"
+        }
+      ],
+      "prediction": {
+        "object": "mug",
+        "color": "orange"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "mug",
+          "pred": "mug",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "orange",
+          "pred": "orange",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.5032625410094624,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 19,
+        "total_tokens": 468,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "018",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bag"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "018.png",
+          "sha256": "2eeda1b06d980d65a5aad81679c3abd29f96b56a7e4ed1c2b97c2fa06265a53f"
+        }
+      ],
+      "prediction": {
+        "object": "bag",
+        "color": "purple"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "bag",
+          "pred": "bag",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "purple",
+          "pred": "purple",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.946017499998561,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 18,
+        "total_tokens": 467,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "019",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "bottle"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "019.png",
+          "sha256": "c4415aa3a776f011804e41480459c25ac1ee7c0e27b47d07b583bdd3b622b27c"
+        }
+      ],
+      "prediction": {
+        "object": "bottle",
+        "color": "green"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "bottle",
+          "pred": "bottle",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "green",
+          "pred": "green",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.1367459159955615,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 19,
+        "total_tokens": 468,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "020",
+      "truth": {
+        "object": {
+          "state": "value",
+          "value": "pencil"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "020.png",
+          "sha256": "eb81a840debdea29581765baa2fdb40700f9ffacf1b54713158733a3e1f2d9b0"
+        }
+      ],
+      "prediction": {
+        "object": "pencil",
+        "color": "red"
+      },
+      "scores": {
+        "object": {
+          "pass": true,
+          "truth": "pencil",
+          "pred": "pencil",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "red",
+          "pred": "red",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.8353791249974165,
+      "provider_metrics": {
+        "prompt_tokens": 449,
+        "completion_tokens": 19,
+        "total_tokens": 468,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "summary": {
+    "object": {
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "rate": 1.0
+    },
+    "color": {
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "rate": 1.0
+    }
+  },
+  "max_requests": 10,
+  "performance": {
+    "attempts": 10,
+    "ok": 10,
+    "timed_rows": 10,
+    "wall_seconds": 22.60255979199428,
+    "latency_seconds": {
+      "min": 1.5032625410094624,
+      "mean": 2.260255979199428,
+      "max": 3.0536142089986242,
+      "p50": 2.020212250004988,
+      "p90": 3.0158634999970673,
+      "p95": 3.0536142089986242,
+      "p99": 3.0536142089986242
+    },
+    "attempts_per_second": 0.44242776446683496,
+    "ok_per_second": 0.44242776446683496,
+    "input_tokens": 4490,
+    "output_tokens": 186,
+    "output_tokens_per_second": 8.22915641908313
+  }
+}

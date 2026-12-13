@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-12
+
+- Replay six [Field Cards comparisons](docs/fieldcards.md) from sanitized reports offline.
+
+- Add Nous Portal vision requests with a dedicated key, mandatory request
+  limit, strict JSON output validation and token accounting for offline estimates.
+
 ## 0.5.0 — 2026-12-12
 
 - Report serial client latency percentiles, throughput and token totals. Recompute

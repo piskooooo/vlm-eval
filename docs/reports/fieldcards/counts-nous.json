@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.6.0.dev0",
+  "run_id": "fieldcards-v1-nous-counts",
+  "dataset": {
+    "id": "fieldcards-counts",
+    "version": "1",
+    "manifest_sha256": "02a75b41d7c246b9b26011c7df4f69dd61733a9a2e47c240844a217fbe6cb097"
+  },
+  "provider": {
+    "interface": "nous-chat",
+    "model": "openai/gpt-5.4-mini",
+    "settings": {
+      "max_tokens": 512,
+      "sampling": "model_default"
+    },
+    "format": "strict-json-schema-string-or-null-v1",
+    "timeout_seconds": 90,
+    "retries": 0,
+    "stream": false,
+    "endpoint_recorded": false
+  },
+  "prompt": "Count circles and squares separately. Ignore triangles. Use decimal digits, including zero. Return only a JSON object with keys circles, squares. Each value must be a string or null if unreadable.",
+  "scoring": "normalized-exact-truth-states-v1",
+  "rows": [
+    {
+      "id": "031",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "3"
+        },
+        "squares": {
+          "state": "value",
+          "value": "2"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "031.png",
+          "sha256": "1017efda34f2e369fe088d5c408255933e7382ac9f9a387b34ed90e96c8baa58"
+        }
+      ],
+      "prediction": {
+        "circles": "3",
+        "squares": "2"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "3",
+          "pred": "3",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "2",
+          "pred": "2",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.4877271669975016,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "032",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "1"
+        },
+        "squares": {
+          "state": "value",
+          "value": "5"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "032.png",
+          "sha256": "99c976e1a5fe2c26d9055f2186840022c07caaed8dc7220a0c51b0bca51ec322"
+        }
+      ],
+      "prediction": {
+        "circles": "1",
+        "squares": "4"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "1",
+          "pred": "1",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": false,
+          "truth": "5",
+          "pred": "4",
+          "outcome": "wrong_value",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.4381270829908317,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "033",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "0"
+        },
+        "squares": {
+          "state": "value",
+          "value": "4"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "033.png",
+          "sha256": "c41529e249e136a4948c81825d2828e0d51dba5c1ecb550d5b04efad12eed26f"
+        }
+      ],
+      "prediction": {
+        "circles": "0",
+        "squares": "4"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "0",
+          "pred": "0",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "4",
+          "pred": "4",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.3564420829934534,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "034",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "6"
+        },
+        "squares": {
+          "state": "value",
+          "value": "1"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "034.png",
+          "sha256": "c21ce784872644328e116b08dfa71459a67eb4e32e50720589aff36137db3db8"
+        }
+      ],
+      "prediction": {
+        "circles": "6",
+        "squares": "1"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "6",
+          "pred": "6",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "1",
+          "pred": "1",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.1664533750008559,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "035",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "2"
+        },
+        "squares": {
+          "state": "value",
+          "value": "3"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "035.png",
+          "sha256": "f0ba002800398f6b57e9981c45d37c14b5b9ef67ca52b50a68207bb0bf235b4a"
+        }
+      ],
+      "prediction": {
+        "circles": "2",
+        "squares": "3"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "2",
+          "pred": "2",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "3",
+          "pred": "3",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.427256041992223,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "036",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "4"
+        },
+        "squares": {
+          "state": "value",
+          "value": "0"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "036.png",
+          "sha256": "1a03a5a6281d3786ca098dbe5ed7d7b6422e121fe4527e759411f72e8fc51747"
+        }
+      ],
+      "prediction": {
+        "circles": "4",
+        "squares": "0"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "4",
+          "pred": "4",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "0",
+          "pred": "0",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.561554250001791,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "037",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "5"
+        },
+        "squares": {
+          "state": "value",
+          "value": "4"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "037.png",
+          "sha256": "f4848bcd3e3e2b0d632a328ca4be229a61a566c32e9e7f448b4bb7bbf6418d62"
+        }
+      ],
+      "prediction": {
+        "circles": "5",
+        "squares": "4"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "5",
+          "pred": "5",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "4",
+          "pred": "4",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.4222160419885768,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "038",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "2"
+        },
+        "squares": {
+          "state": "value",
+          "value": "6"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "038.png",
+          "sha256": "1a60590f9e74a20b57e596be975879d4a8255f3e569786956c6a8f51b47a82d9"
+        }
+      ],
+      "prediction": {
+        "circles": "2",
+        "squares": "6"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "2",
+          "pred": "2",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "6",
+          "pred": "6",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.6420963749988005,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "039",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "7"
+        },
+        "squares": {
+          "state": "value",
+          "value": "2"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "039.png",
+          "sha256": "f9d9f6b793dbcaf97e41e1cc4481862283c0b290897bd8456d07b66cd2249160"
+        }
+      ],
+      "prediction": {
+        "circles": "6",
+        "squares": "3"
+      },
+      "scores": {
+        "circles": {
+          "pass": false,
+          "truth": "7",
+          "pred": "6",
+          "outcome": "wrong_value",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": false,
+          "truth": "2",
+          "pred": "3",
+          "outcome": "wrong_value",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.3226434999960475,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "040",
+      "truth": {
+        "circles": {
+          "state": "value",
+          "value": "4"
+        },
+        "squares": {
+          "state": "value",
+          "value": "3"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "040.png",
+          "sha256": "f11105144638e84e9a4fe1a509b5a89e571cd6cd71bc52cfe7f350d28c032e6e"
+        }
+      ],
+      "prediction": {
+        "circles": "4",
+        "squares": "3"
+      },
+      "scores": {
+        "circles": {
+          "pass": true,
+          "truth": "4",
+          "pred": "4",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "squares": {
+          "pass": true,
+          "truth": "3",
+          "pred": "3",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.1644908750022296,
+      "provider_metrics": {
+        "prompt_tokens": 443,
+        "completion_tokens": 20,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "summary": {
+    "circles": {
+      "pass": 9,
+      "fail": 1,
+      "skip": 0,
+      "rate": 0.9
+    },
+    "squares": {
+      "pass": 8,
+      "fail": 2,
+      "skip": 0,
+      "rate": 0.8
+    }
+  },
+  "max_requests": 10,
+  "performance": {
+    "attempts": 10,
+    "ok": 10,
+    "timed_rows": 10,
+    "wall_seconds": 15.98900679196231,
+    "latency_seconds": {
+      "min": 1.1644908750022296,
+      "mean": 1.598900679196231,
+      "max": 2.427256041992223,
+      "p50": 1.4381270829908317,
+      "p90": 2.4222160419885768,
+      "p95": 2.427256041992223,
+      "p99": 2.427256041992223
+    },
+    "attempts_per_second": 0.6254297174372964,
+    "ok_per_second": 0.6254297174372964,
+    "input_tokens": 4430,
+    "output_tokens": 200,
+    "output_tokens_per_second": 12.508594348745927
+  }
+}

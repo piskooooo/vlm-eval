@@ -1,0 +1,279 @@
+{
+  "comparison_schema_version": 1,
+  "tool_version": "0.6.0",
+  "scoring": "normalized-exact-truth-states-v1",
+  "by": "model",
+  "dataset_id": "fieldcards-documents",
+  "metadata_changes": [
+    "model_sha256",
+    "projector_sha256",
+    "quantization",
+    "runtime"
+  ],
+  "baseline": {
+    "performance": {
+      "attempts": 10,
+      "ok": 10,
+      "timed_rows": 10,
+      "wall_seconds": 27.26270600099815,
+      "latency_seconds": {
+        "min": 2.609599832998356,
+        "mean": 2.726270600099815,
+        "max": 3.182323417000589,
+        "p50": 2.6716259159875335,
+        "p90": 2.7778232090058737,
+        "p95": 3.182323417000589,
+        "p99": 3.182323417000589
+      },
+      "attempts_per_second": 0.366801446622132,
+      "ok_per_second": 0.366801446622132,
+      "input_tokens": 3620,
+      "output_tokens": 320,
+      "output_tokens_per_second": 11.737646291908224
+    },
+    "run_id": "fieldcards-v1-gemma-documents",
+    "source_sha256": "c28cd18a88d0638ffd615d8f943e193f8e59f84427c276ba2d6f906e2a9bedde",
+    "manifest_sha256": "792498decbd1c05593370d40012aff11c5776b3d3794f561b3d137ab7696fa13",
+    "prompt_sha256": "a94f59167e8b42b18bce8ee2e158e37c66d575cbfa331c49fd7e3139ce1bda85",
+    "configuration_sha256": "798012b7cd2125364b49c9bb76e23f69845037024686af744e5c2c751dfa8e72",
+    "interface": "llama-cpp-chat",
+    "model": "gemma4",
+    "reproducibility_sha256": "e19d036b37432555a799122087ffa03cbb41118fa798d9bff382e119cbbe0842"
+  },
+  "candidate": {
+    "performance": {
+      "attempts": 10,
+      "ok": 10,
+      "timed_rows": 10,
+      "wall_seconds": 25.29757954197703,
+      "latency_seconds": {
+        "min": 1.6283584579941817,
+        "mean": 2.529757954197703,
+        "max": 3.6722759590047644,
+        "p50": 2.3996465829986846,
+        "p90": 2.9099212500004796,
+        "p95": 3.6722759590047644,
+        "p99": 3.6722759590047644
+      },
+      "attempts_per_second": 0.3952947349530694,
+      "ok_per_second": 0.3952947349530694,
+      "input_tokens": 4480,
+      "output_tokens": 209,
+      "output_tokens_per_second": 8.26165996051915
+    },
+    "run_id": "fieldcards-v1-nous-documents",
+    "source_sha256": "fc460adab5e87c266a6a6665c024b50e782bbc1b778de99903a13baaacba7628",
+    "manifest_sha256": "792498decbd1c05593370d40012aff11c5776b3d3794f561b3d137ab7696fa13",
+    "prompt_sha256": "a94f59167e8b42b18bce8ee2e158e37c66d575cbfa331c49fd7e3139ce1bda85",
+    "configuration_sha256": "baf1f3728fc11e6b2757c33cf130dad3679b55b8908e114bd7a4ce98f11cebbc",
+    "interface": "nous-chat",
+    "model": "openai/gpt-5.4-mini"
+  },
+  "configuration_changed": true,
+  "summary": {
+    "invoice": {
+      "gain": 0,
+      "regression": 3,
+      "both_pass": 7,
+      "both_fail": 0,
+      "skip": 0,
+      "scored": 10,
+      "baseline_rate": 1.0,
+      "candidate_rate": 0.7,
+      "delta": -0.3
+    },
+    "total": {
+      "gain": 0,
+      "regression": 0,
+      "both_pass": 10,
+      "both_fail": 0,
+      "skip": 0,
+      "scored": 10,
+      "baseline_rate": 1.0,
+      "candidate_rate": 1.0,
+      "delta": 0.0
+    }
+  },
+  "failures": {
+    "baseline": {
+      "request_error": 0,
+      "invalid_response": 0
+    },
+    "candidate": {
+      "request_error": 0,
+      "invalid_response": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "001",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "002",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "003",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "004",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "regression",
+          "baseline": "exact",
+          "candidate": "wrong_value"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "005",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "006",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "regression",
+          "baseline": "exact",
+          "candidate": "wrong_value"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "007",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "regression",
+          "baseline": "exact",
+          "candidate": "wrong_value"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "008",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "009",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    },
+    {
+      "id": "010",
+      "baseline_status": "ok",
+      "candidate_status": "ok",
+      "fields": {
+        "invoice": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        },
+        "total": {
+          "transition": "both_pass",
+          "baseline": "exact",
+          "candidate": "exact"
+        }
+      }
+    }
+  ]
+}

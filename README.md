@@ -4,7 +4,7 @@
 [![Latest release](https://img.shields.io/github/v/release/piskooooo/vlm-eval)](https://github.com/piskooooo/vlm-eval/releases/latest)
 
 **Compare structured answers from vision-language models, one field at a time.**
-Use this Python CLI to score images with Ollama, llama.cpp or OpenAI, then
+Use this Python CLI to score images with Ollama, llama.cpp, OpenAI or Nous Portal, then
 compare saved runs offline. You can change labels and rescore without paying
 for another inference pass.
 
@@ -31,6 +31,10 @@ Ollama remains mock-tested only. These are not general accuracy claims.
 
 ## Field Cards
 
+[Replay the 60-image comparison](docs/fieldcards.md) without an API key.
+Gemma 4 12B Q4 scored 115/118 fields and GPT-5.4 mini via Nous scored
+112/118. The systems missed different fields on these synthetic images.
+
 [Try 60 synthetic images](examples/fieldcards/README.md) across six tasks.
 Extract invoice fields, identify objects, read signs, count shapes, compare
 positions or test null handling. Each ten-image set has its own prompt and
@@ -41,16 +45,17 @@ labels. Validation runs offline.
 ## Scope and supported interface
 
 - Python 3.11 or newer. Offline CI runs on Ubuntu with Python 3.11 and 3.13.
-- Three interfaces: Ollama `POST /api/chat` (default), llama.cpp
-  `POST /v1/chat/completions` via `--provider llama-cpp`, and hosted OpenAI
-  `POST /v1/responses` via `--provider openai`; non-streaming JSON answers.
+- Four interfaces: Ollama `POST /api/chat` (default), llama.cpp
+  `POST /v1/chat/completions` via `--provider llama-cpp`, hosted OpenAI
+  `POST /v1/responses` via `--provider openai`, and Nous Portal
+  `POST /v1/chat/completions` via `--provider nous`. All use non-streaming JSON answers.
 - PNG/JPEG inputs, sent unchanged as base64. Signature checks are not full image
   decoding. No resizing, cropping, EXIF stripping, HEIC/MPO conversion or OCR stage.
 - Arbitrary named string/null output fields and explicit truth states.
 - No built-in benchmark, leaderboard, training, semantic similarity scoring,
   listing integrations, model installation, or service management.
 - The pinned Gemma 4 / llama.cpp combination in the run record has passed the
-  example smoke test. Other combinations remain unverified. Use a vision
+  example smoke test. See Field Cards above for the Nous run. Use a vision
   model already installed on your own server for the local adapters. The hosted
   OpenAI adapter has the bounded live evidence linked above. Model aliases can change;
   [Record the inference environment](#record-the-inference-environment) to track
@@ -282,7 +287,7 @@ per million tokens as quoted decimals (up to nine digits on each side of the
 decimal point). Cards are UTF-8 JSON up to 16 KiB. Keep one card per pricing
 schedule. The date is recorded without automatic lookup or date matching.
 
-- Input and output counts come from OpenAI Responses, llama.cpp chat or Ollama
+- Input and output counts come from OpenAI Responses, Nous chat, llama.cpp chat or Ollama
   chat metrics. A flat input rate covers all input tokens by default. Supply
   `cached_input_usd_per_million` only when separate cached counts are available.
   Cached tokens are then subtracted from regular input. Reasoning tokens already
@@ -333,7 +338,7 @@ Ollama defaults to `http://127.0.0.1:11434`; llama.cpp defaults to
 and environment proxies are disabled. No endpoint or key is written to reports.
 Remote endpoints receive the full images and prompt; only configure one you intend
 to use. Private image metadata is not removed. The tool does not send truth labels. OpenAI uses only `OPENAI_API_KEY` and a
-fixed HTTPS destination; the local-provider variables above do not affect it.
+fixed HTTPS destination; the local-provider variables above do not affect it. Nous likewise uses only `NOUS_API_KEY`.
 
 ## Included example: basic shapes
 
@@ -421,13 +426,13 @@ Truth examples:
 `not_applicable` require an explicit JSON null prediction; a missing key fails.
 Ask the model for every field you intend to score. Booleans/numbers/arrays in model
 answers are currently unsupported and invalidate the response. Extra string/null
-fields are retained but unscored for local providers. OpenAI uses a strict schema
-and rejects missing or additional keys. Dataset and response JSON with duplicate keys is invalid.
+fields are retained but unscored for local providers. OpenAI and Nous use a strict schema
+and reject missing or additional keys. Dataset and response JSON with duplicate keys is invalid.
 
 To add data, copy the template into an ignored `data/` directory, add owned images,
 label them independently, and increment the dataset version when content changes.
 To compare model configurations, rerun the same manifest with another installed
-model name or CLI settings. An API other than Ollama, llama.cpp or OpenAI Responses requires a new adapter
+model name or CLI settings. An API other than Ollama, llama.cpp, Nous Portal or OpenAI Responses requires a new adapter
 and transport tests. Select OpenAI explicitly with `--provider openai`; changing
 a local-provider URL does not select the hosted adapter.
 
@@ -505,6 +510,30 @@ It retains the native response, requires exactly one choice with finish reason
 or reconfigure the server. Obtain permission before sharing an application's
 model service. [Protocol reference](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md).
 
+
+## Nous Portal vision
+
+Set a dedicated `NOUS_API_KEY` in the process environment through your secret
+manager. No Hermes login or OpenAI key is used. This example makes up to three
+billable requests. Check [Nous Portal](https://portal.nousresearch.com/docs/models-and-api)
+for current model access, routing and pricing before running it.
+
+```sh
+.venv/bin/vlm-eval run examples/shapes/dataset.json --provider nous --model openai/gpt-5.4-mini --max-requests 3 --max-tokens 512 --out runs/shapes-nous.json
+```
+
+The CLI sends the prompt, field names and original image bytes including metadata
+to `https://inference-api.nousresearch.com/v1/chat/completions`. Nous may forward
+them to another provider. Use only data approved for that route. The selected
+model must support images and strict JSON Schema. Omit seed and temperature.
+An explicit positive request limit is required. Oversized datasets fail before
+inference. Each item gets one attempt. Errors count toward the limit and the
+CLI continues to later items. A token limit does not cap dollar spend.
+
+Keep reports private. They include truth labels, returned answer text and
+available model, provider, request ID and token details. For offline estimates
+use `nous-chat` and the requested model ID in your rates file. A routed alias
+can change. Record any returned model separately when interpreting comparisons.
 
 ## Hosted OpenAI vision (three-image live smoke verified)
 

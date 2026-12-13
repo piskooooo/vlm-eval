@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.6.0.dev0",
+  "run_id": "fieldcards-v1-nous-positions",
+  "dataset": {
+    "id": "fieldcards-positions",
+    "version": "1",
+    "manifest_sha256": "40613d6fa53a67199233408f44e98ce1b14701f6d906a0c48e50d71b9b245271"
+  },
+  "provider": {
+    "interface": "nous-chat",
+    "model": "openai/gpt-5.4-mini",
+    "settings": {
+      "max_tokens": 512,
+      "sampling": "model_default"
+    },
+    "format": "strict-json-schema-string-or-null-v1",
+    "timeout_seconds": 90,
+    "retries": 0,
+    "stream": false,
+    "endpoint_recorded": false
+  },
+  "prompt": "Give direction of the circle relative to the square (left, right, above or below) and color of the circle in basic English. Return only a JSON object with keys direction, color. Each value must be a string or null if unreadable.",
+  "scoring": "normalized-exact-truth-states-v1",
+  "rows": [
+    {
+      "id": "041",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "left"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "041.png",
+          "sha256": "8060c79c8d5e0ad12d558ff6cd8e82e2150392a75f5b48eaf1b80900293a1b71"
+        }
+      ],
+      "prediction": {
+        "direction": "left",
+        "color": "red"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "left",
+          "pred": "left",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "red",
+          "pred": "red",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.508171042005415,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "042",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "above"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "042.png",
+          "sha256": "71cfa2c6af3594bf320a800b59d4e195f32992e9a2323b3c72f57fafb110f4c3"
+        }
+      ],
+      "prediction": {
+        "direction": "above",
+        "color": "green"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "above",
+          "pred": "above",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "green",
+          "pred": "green",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.5313637499930337,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "043",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "below"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "043.png",
+          "sha256": "32d051638eba4116825ff50fc8dc086f8847271db997ee326476d5e6d335e0f0"
+        }
+      ],
+      "prediction": {
+        "direction": "below",
+        "color": "blue"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "below",
+          "pred": "below",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "blue",
+          "pred": "blue",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.3239097080077045,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "044",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "right"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "044.png",
+          "sha256": "a3b4f9b7227dd39e90e664e0a7303f7e33fa27795e96aea8b33fa61999eb131f"
+        }
+      ],
+      "prediction": {
+        "direction": "right",
+        "color": "orange"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "right",
+          "pred": "right",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "orange",
+          "pred": "orange",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.9785293340100907,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "045",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "above"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "045.png",
+          "sha256": "7f72e35f0bc48fc77f5ef87bd7ce8518f456ecbaf8b4559dff48253d932df9e8"
+        }
+      ],
+      "prediction": {
+        "direction": "above",
+        "color": "purple"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "above",
+          "pred": "above",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "purple",
+          "pred": "purple",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.2582637080049608,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "046",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "left"
+        },
+        "color": {
+          "state": "value",
+          "value": "blue"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "046.png",
+          "sha256": "7756948dc22b649b783cf2e186064e32eac6aa4c8f3b759d040f471590eaf2ff"
+        }
+      ],
+      "prediction": {
+        "direction": "left",
+        "color": "blue"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "left",
+          "pred": "left",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "blue",
+          "pred": "blue",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.3164223339990713,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "047",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "right"
+        },
+        "color": {
+          "state": "value",
+          "value": "green"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "047.png",
+          "sha256": "0d9822f7a20b17db547dbada18205f446e2034b2781071a9ded8de0f033385ce"
+        }
+      ],
+      "prediction": {
+        "direction": "right",
+        "color": "green"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "right",
+          "pred": "right",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "green",
+          "pred": "green",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.9643121249973774,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "048",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "below"
+        },
+        "color": {
+          "state": "value",
+          "value": "red"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "048.png",
+          "sha256": "21f7244c9571bd37935d7bf7a06448dd22c58ec79a4b932308969feca4196366"
+        }
+      ],
+      "prediction": {
+        "direction": "below",
+        "color": "red"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "below",
+          "pred": "below",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "red",
+          "pred": "red",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.850902624995797,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "049",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "right"
+        },
+        "color": {
+          "state": "value",
+          "value": "purple"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "049.png",
+          "sha256": "665b507bb440c316d268bd88f51973c6d01cb520cfe4c36538631b9313356a2e"
+        }
+      ],
+      "prediction": {
+        "direction": "right",
+        "color": "purple"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "right",
+          "pred": "right",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "purple",
+          "pred": "purple",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.4666137500025798,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "050",
+      "truth": {
+        "direction": {
+          "state": "value",
+          "value": "above"
+        },
+        "color": {
+          "state": "value",
+          "value": "orange"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "050.png",
+          "sha256": "2faa2cce29dc5fea15bd63d2e017f6811f3f9983406155af5d9791977c3fb7ed"
+        }
+      ],
+      "prediction": {
+        "direction": "above",
+        "color": "orange"
+      },
+      "scores": {
+        "direction": {
+          "pass": true,
+          "truth": "above",
+          "pred": "above",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "color": {
+          "pass": true,
+          "truth": "orange",
+          "pred": "orange",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.6331137499946635,
+      "provider_metrics": {
+        "prompt_tokens": 452,
+        "completion_tokens": 18,
+        "total_tokens": 470,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "summary": {
+    "direction": {
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "rate": 1.0
+    },
+    "color": {
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "rate": 1.0
+    }
+  },
+  "max_requests": 10,
+  "performance": {
+    "attempts": 10,
+    "ok": 10,
+    "timed_rows": 10,
+    "wall_seconds": 18.831602126010694,
+    "latency_seconds": {
+      "min": 1.2582637080049608,
+      "mean": 1.8831602126010694,
+      "max": 2.9643121249973774,
+      "p50": 1.6331137499946635,
+      "p90": 2.4666137500025798,
+      "p95": 2.9643121249973774,
+      "p99": 2.9643121249973774
+    },
+    "attempts_per_second": 0.5310222642282646,
+    "ok_per_second": 0.5310222642282646,
+    "input_tokens": 4520,
+    "output_tokens": 180,
+    "output_tokens_per_second": 9.558400756108762
+  }
+}

@@ -35,7 +35,7 @@ class OpenAIResponseError(ValueError):
 def output_schema(fields):
     """Only output field names/types cross this boundary, never truth states/values."""
     if not fields or len(fields) > 100 or any(not isinstance(f, str) or not f.strip() or len(f) > 128 for f in fields):
-        raise OpenAIConfigurationError('OpenAI requires 1-100 field names of at most 128 characters')
+        raise OpenAIConfigurationError('Hosted evaluation requires 1-100 field names of at most 128 characters')
     return {'type': 'object', 'properties': {f: {'type': ['string', 'null']} for f in fields},
             'required': list(fields), 'additionalProperties': False}
 

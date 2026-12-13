@@ -13,6 +13,7 @@ from .metadata import MetadataError, load_metadata
 from .providers import Ollama, LlamaCpp
 from .rescore import rescore
 from .runner import run, validate_request_limit
+from .nous_provider import Nous
 from .openai_provider import OpenAI, OpenAIConfigurationError
 
 
@@ -41,13 +42,13 @@ def main(argv=None):
     pair.add_argument('--candidate-rates', type=Path)
     evaluate = commands.add_parser('run', help='make one model request per dataset item')
     evaluate.add_argument('dataset', type=Path)
-    evaluate.add_argument('--provider', choices=['ollama', 'llama-cpp', 'openai'], default='ollama')
+    evaluate.add_argument('--provider', choices=['ollama', 'llama-cpp', 'openai', 'nous'], default='ollama')
     evaluate.add_argument('--model', required=True, help='model identifier for the selected provider (OpenAI access is account-dependent)')
     evaluate.add_argument('--out', required=True, type=Path)
-    evaluate.add_argument('--temperature', type=float, default=None, help='local providers: default 0; unsupported with OpenAI')
-    evaluate.add_argument('--seed', type=int, default=None, help='local providers: default 0; unsupported with OpenAI')
+    evaluate.add_argument('--temperature', type=float, default=None, help='local providers: default 0; unsupported with OpenAI and Nous')
+    evaluate.add_argument('--seed', type=int, default=None, help='local providers: default 0; unsupported with OpenAI and Nous')
     evaluate.add_argument('--max-tokens', type=int, default=512, help='per-request output cap (default 512); OpenAI includes reasoning tokens, minimum 16')
-    evaluate.add_argument('--max-requests', type=int, help='maximum requests; required for OpenAI; oversized datasets fail before any calls')
+    evaluate.add_argument('--max-requests', type=int, help='maximum requests; required for OpenAI and Nous; oversized datasets fail before any calls')
     evaluate.add_argument('--timeout', type=float, default=120.0, help='per-network-operation timeout in seconds (default 120); no retries')
     for command in (validate, evaluate):
         command.add_argument('--metadata', type=Path, help='JSON declarations about the inference system (record only)')
@@ -73,8 +74,9 @@ def main(argv=None):
         elif args.command == 'rescore':
             report = rescore(dataset, args.report.read_bytes())
         else:
-            if args.provider == 'openai':
-                provider = OpenAI(args.model, temperature=args.temperature, seed=args.seed,
+            if args.provider in ('openai', 'nous'):
+                adapter = Nous if args.provider == 'nous' else OpenAI
+                provider = adapter(args.model, temperature=args.temperature, seed=args.seed,
                                   max_tokens=args.max_tokens, timeout=args.timeout)
             else:
                 provider_class = Ollama if args.provider == 'ollama' else LlamaCpp

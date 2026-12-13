@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.6.0.dev0",
+  "run_id": "fieldcards-v1-nous-documents",
+  "dataset": {
+    "id": "fieldcards-documents",
+    "version": "1",
+    "manifest_sha256": "792498decbd1c05593370d40012aff11c5776b3d3794f561b3d137ab7696fa13"
+  },
+  "provider": {
+    "interface": "nous-chat",
+    "model": "openai/gpt-5.4-mini",
+    "settings": {
+      "max_tokens": 512,
+      "sampling": "model_default"
+    },
+    "format": "strict-json-schema-string-or-null-v1",
+    "timeout_seconds": 90,
+    "retries": 0,
+    "stream": false,
+    "endpoint_recorded": false
+  },
+  "prompt": "Read invoice (the ID after INVOICE) and total (the final amount, two decimals, no currency sign). Return only a JSON object with keys invoice, total. Each value must be a string or null if unreadable.",
+  "scoring": "normalized-exact-truth-states-v1",
+  "rows": [
+    {
+      "id": "001",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "K271"
+        },
+        "total": {
+          "state": "value",
+          "value": "38.65"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "001.png",
+          "sha256": "bc980f82fd1bd7ee29e17d16e9e76611be9e5405c7e02a86d576727c94e20a94"
+        }
+      ],
+      "prediction": {
+        "invoice": "K271",
+        "total": "38.65"
+      },
+      "scores": {
+        "invoice": {
+          "pass": true,
+          "truth": "K271",
+          "pred": "K271",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "38.65",
+          "pred": "38.65",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.747122374988976,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "002",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "F609"
+        },
+        "total": {
+          "state": "value",
+          "value": "9.01"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "002.png",
+          "sha256": "482300cf905541d17136054b24c078c769aad49e3ac402741cbb30f0872f692a"
+        }
+      ],
+      "prediction": {
+        "invoice": "F609",
+        "total": "9.01"
+      },
+      "scores": {
+        "invoice": {
+          "pass": true,
+          "truth": "F609",
+          "pred": "F609",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "9.01",
+          "pred": "9.01",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.6283584579941817,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "003",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "T814"
+        },
+        "total": {
+          "state": "value",
+          "value": "120.40"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "003.png",
+          "sha256": "38567982134d63d0491930f18e5d5242b90dd3d119397b14c34c37bd00e9e85a"
+        }
+      ],
+      "prediction": {
+        "invoice": "T814",
+        "total": "120.40"
+      },
+      "scores": {
+        "invoice": {
+          "pass": true,
+          "truth": "T814",
+          "pred": "T814",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "120.40",
+          "pred": "120.40",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.9099212500004796,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "004",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "R503"
+        },
+        "total": {
+          "state": "value",
+          "value": "58.00"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "004.png",
+          "sha256": "d7af120e063d4681f3b94912e1703aa408feb75e4d7bd933c63e7184cd751ade"
+        }
+      ],
+      "prediction": {
+        "invoice": "RS03",
+        "total": "58.00"
+      },
+      "scores": {
+        "invoice": {
+          "pass": false,
+          "truth": "R503",
+          "pred": "RS03",
+          "outcome": "wrong_value",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "58.00",
+          "pred": "58.00",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.4953452500049025,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "005",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "H962"
+        },
+        "total": {
+          "state": "value",
+          "value": "17.39"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "005.png",
+          "sha256": "50b0fc9fe695ff5d38a4ee5b0ca0e7d596221f3bf158f82ed9888860c7751148"
+        }
+      ],
+      "prediction": {
+        "invoice": "H962",
+        "total": "17.39"
+      },
+      "scores": {
+        "invoice": {
+          "pass": true,
+          "truth": "H962",
+          "pred": "H962",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "17.39",
+          "pred": "17.39",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.2360848329990404,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "006",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "X138"
+        },
+        "total": {
+          "state": "value",
+          "value": "45.07"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "006.png",
+          "sha256": "ec405bf7732cb2c2f6407c9259fa2495a4bb5f574ed7bb45a739256739c9615f"
+        }
+      ],
+      "prediction": {
+        "invoice": "138",
+        "total": "45.07"
+      },
+      "scores": {
+        "invoice": {
+          "pass": false,
+          "truth": "X138",
+          "pred": "138",
+          "outcome": "wrong_value",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "45.07",
+          "pred": "45.07",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.524357999995118,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 20,
+        "total_tokens": 468,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "007",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "D475"
+        },
+        "total": {
+          "state": "value",
+          "value": "29.80"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "007.png",
+          "sha256": "905c278102136b3535b579b4910453dea342baa8a891db7e158b2d96ff352e1b"
+        }
+      ],
+      "prediction": {
+        "invoice": "0475",
+        "total": "29.80"
+      },
+      "scores": {
+        "invoice": {
+          "pass": false,
+          "truth": "D475",
+          "pred": "0475",
+          "outcome": "wrong_value",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "29.80",
+          "pred": "29.80",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.337076124997111,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "008",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "M320"
+        },
+        "total": {
+          "state": "value",
+          "value": "6.14"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "008.png",
+          "sha256": "fcec97c85707ca35abe8b45c0ef1b15f173a011c501dacb80f16630afb9e15fd"
+        }
+      ],
+      "prediction": {
+        "invoice": "M320",
+        "total": "6.14"
+      },
+      "scores": {
+        "invoice": {
+          "pass": true,
+          "truth": "M320",
+          "pred": "M320",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "6.14",
+          "pred": "6.14",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.3996465829986846,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "009",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "V756"
+        },
+        "total": {
+          "state": "value",
+          "value": "85.25"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "009.png",
+          "sha256": "1972b3388427f605ceb5b2c11de32bcf370d497f4dd829d9b22622a3b8e1fc29"
+        }
+      ],
+      "prediction": {
+        "invoice": "V756",
+        "total": "85.25"
+      },
+      "scores": {
+        "invoice": {
+          "pass": true,
+          "truth": "V756",
+          "pred": "V756",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "85.25",
+          "pred": "85.25",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.347390708993771,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "010",
+      "truth": {
+        "invoice": {
+          "state": "value",
+          "value": "J084"
+        },
+        "total": {
+          "state": "value",
+          "value": "104.92"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "010.png",
+          "sha256": "de5b99845c2af1a33b515acd56569a7b899f6da92bd155f326e813ecba308609"
+        }
+      ],
+      "prediction": {
+        "invoice": "J084",
+        "total": "104.92"
+      },
+      "scores": {
+        "invoice": {
+          "pass": true,
+          "truth": "J084",
+          "pred": "J084",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "total": {
+          "pass": true,
+          "truth": "104.92",
+          "pred": "104.92",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 3.6722759590047644,
+      "provider_metrics": {
+        "prompt_tokens": 448,
+        "completion_tokens": 21,
+        "total_tokens": 469,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "summary": {
+    "invoice": {
+      "pass": 7,
+      "fail": 3,
+      "skip": 0,
+      "rate": 0.7
+    },
+    "total": {
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "rate": 1.0
+    }
+  },
+  "max_requests": 10,
+  "performance": {
+    "attempts": 10,
+    "ok": 10,
+    "timed_rows": 10,
+    "wall_seconds": 25.29757954197703,
+    "latency_seconds": {
+      "min": 1.6283584579941817,
+      "mean": 2.529757954197703,
+      "max": 3.6722759590047644,
+      "p50": 2.3996465829986846,
+      "p90": 2.9099212500004796,
+      "p95": 3.6722759590047644,
+      "p99": 3.6722759590047644
+    },
+    "attempts_per_second": 0.3952947349530694,
+    "ok_per_second": 0.3952947349530694,
+    "input_tokens": 4480,
+    "output_tokens": 209,
+    "output_tokens_per_second": 8.26165996051915
+  }
+}

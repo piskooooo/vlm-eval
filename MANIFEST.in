@@ -5,3 +5,4 @@ recursive-include docs *.md
 include CHANGELOG.md
 include docs/reports/shapes-openai-2026-10-30.json
 include CONTRIBUTING.md ROADMAP.md SECURITY.md
+recursive-include docs/reports/fieldcards *.json

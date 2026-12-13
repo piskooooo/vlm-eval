@@ -12,6 +12,7 @@ class RatesError(ValueError):
 
 _TOKENS = {
     'openai-responses': ('input_tokens', 'output_tokens'),
+    'nous-chat': ('prompt_tokens', 'completion_tokens'),
     'llama-cpp-chat': ('prompt_tokens', 'completion_tokens'),
     'ollama-chat': ('prompt_eval_count', 'eval_count'),
 }
@@ -95,7 +96,7 @@ def summarize(report, rates=None):
             if ('total_tokens' in metrics and incoming is not None and outgoing is not None
                     and _count(metrics['total_tokens']) != incoming + outgoing):
                 incoming = outgoing = None
-            if interface == 'openai-responses':
+            if interface in ('openai-responses', 'nous-chat'):
                 cached = _count(metrics.get('cached_tokens'))
                 reasoning = _count(metrics.get('reasoning_tokens'))
                 if outgoing is not None and reasoning is not None and reasoning > outgoing:

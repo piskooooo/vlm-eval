@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "tool_version": "0.6.0.dev0",
+  "run_id": "fieldcards-v1-nous-signs",
+  "dataset": {
+    "id": "fieldcards-signs",
+    "version": "1",
+    "manifest_sha256": "29fd7f7e5c334923870a79fe6a8e611e2523d3deebf8b374f2f7ca85a50a5a77"
+  },
+  "provider": {
+    "interface": "nous-chat",
+    "model": "openai/gpt-5.4-mini",
+    "settings": {
+      "max_tokens": 512,
+      "sampling": "model_default"
+    },
+    "format": "strict-json-schema-string-or-null-v1",
+    "timeout_seconds": 90,
+    "retries": 0,
+    "stream": false,
+    "endpoint_recorded": false
+  },
+  "prompt": "Read word (top line) and code (bottom line, including the hyphen). Return only a JSON object with keys word, code. Each value must be a string or null if unreadable.",
+  "scoring": "normalized-exact-truth-states-v1",
+  "rows": [
+    {
+      "id": "021",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "CEDAR"
+        },
+        "code": {
+          "state": "value",
+          "value": "B-704"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "021.png",
+          "sha256": "66f8b379adc108c52963c94b2a4d3329061e6a642f2f107125d78e4908b303a5"
+        }
+      ],
+      "prediction": {
+        "word": "CEDAR",
+        "code": "B-704"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "CEDAR",
+          "pred": "CEDAR",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "B-704",
+          "pred": "B-704",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.3581605420040432,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "022",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "NORTH"
+        },
+        "code": {
+          "state": "value",
+          "value": "R-261"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "022.png",
+          "sha256": "bc91af7944f9c9f1cd8f9e0b958a62efc4e8f8be95f787d433c1a62082e4ef3a"
+        }
+      ],
+      "prediction": {
+        "word": "NORTH",
+        "code": "R-261"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "NORTH",
+          "pred": "NORTH",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "R-261",
+          "pred": "R-261",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.038160625001183,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "023",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "RIVER"
+        },
+        "code": {
+          "state": "value",
+          "value": "T-819"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "023.png",
+          "sha256": "dc80e0e04bd985a57ddbb5125b5c57fe9d569c46c702e82c883eeebadd8bfc71"
+        }
+      ],
+      "prediction": {
+        "word": "RIVER",
+        "code": "T-819"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "RIVER",
+          "pred": "RIVER",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "T-819",
+          "pred": "T-819",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.150177250005072,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "024",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "HILL"
+        },
+        "code": {
+          "state": "value",
+          "value": "K-093"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "024.png",
+          "sha256": "57c7d10c182fd4a0cd0fff79c0d4ba3e15a495f221d37fb04d36cd68aa5036ee"
+        }
+      ],
+      "prediction": {
+        "word": "HILL",
+        "code": "K-093"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "HILL",
+          "pred": "HILL",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "K-093",
+          "pred": "K-093",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.1026088340004208,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "025",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "WEST"
+        },
+        "code": {
+          "state": "value",
+          "value": "M-417"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "025.png",
+          "sha256": "7a0735c9cbb20b27a9b1d108d07f46fdf3d1c265debd045e25365dd1e8bff6f6"
+        }
+      ],
+      "prediction": {
+        "word": "WEST",
+        "code": "M-417"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "WEST",
+          "pred": "WEST",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "M-417",
+          "pred": "M-417",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.7475134580017766,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 20,
+        "total_tokens": 462,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "026",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "MAPLE"
+        },
+        "code": {
+          "state": "value",
+          "value": "D-682"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "026.png",
+          "sha256": "6b0143c9ded4cecb67ea95e655ca4b19254b95fca3f065097ccc3676a0fb510f"
+        }
+      ],
+      "prediction": {
+        "word": "MAPLE",
+        "code": "D-682"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "MAPLE",
+          "pred": "MAPLE",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "D-682",
+          "pred": "D-682",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 1.587013249998563,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "027",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "PARK"
+        },
+        "code": {
+          "state": "value",
+          "value": "F-358"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "027.png",
+          "sha256": "658a3bd213f76b98e90b995e78c568106ab0cc4cc5376d08b6d82c4f11293189"
+        }
+      ],
+      "prediction": {
+        "word": "PARK",
+        "code": "F-358"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "PARK",
+          "pred": "PARK",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "F-358",
+          "pred": "F-358",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.472052375000203,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "028",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "LAKE"
+        },
+        "code": {
+          "state": "value",
+          "value": "H-925"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "028.png",
+          "sha256": "4b89a4066264fb0d75fa05b97d633fabb8046e7b873958c86b43ad98737df015"
+        }
+      ],
+      "prediction": {
+        "word": "LAKE",
+        "code": "H-925"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "LAKE",
+          "pred": "LAKE",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "H-925",
+          "pred": "H-925",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 0.9724960410094354,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "029",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "PINE"
+        },
+        "code": {
+          "state": "value",
+          "value": "V-146"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "029.png",
+          "sha256": "184d96aece3dbc6265d5d419d33de58629636b633a11b02fbf91478bc1472ff4"
+        }
+      ],
+      "prediction": {
+        "word": "PINE",
+        "code": "V-146"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "PINE",
+          "pred": "PINE",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "V-146",
+          "pred": "V-146",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.096697209010017,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    {
+      "id": "030",
+      "truth": {
+        "word": {
+          "state": "value",
+          "value": "EAST"
+        },
+        "code": {
+          "state": "value",
+          "value": "X-570"
+        }
+      },
+      "status": "ok",
+      "error_code": null,
+      "images": [
+        {
+          "path": "030.png",
+          "sha256": "e1d60801aa866d14ee052322d22b221b9a193141e47334b58a2c6809fac90bb7"
+        }
+      ],
+      "prediction": {
+        "word": "EAST",
+        "code": "X-570"
+      },
+      "scores": {
+        "word": {
+          "pass": true,
+          "truth": "EAST",
+          "pred": "EAST",
+          "outcome": "exact",
+          "truth_state": "value"
+        },
+        "code": {
+          "pass": true,
+          "truth": "X-570",
+          "pred": "X-570",
+          "outcome": "exact",
+          "truth_state": "value"
+        }
+      },
+      "wall_seconds": 2.138444124997477,
+      "provider_metrics": {
+        "prompt_tokens": 442,
+        "completion_tokens": 21,
+        "total_tokens": 463,
+        "cached_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    }
+  ],
+  "summary": {
+    "word": {
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "rate": 1.0
+    },
+    "code": {
+      "pass": 10,
+      "fail": 0,
+      "skip": 0,
+      "rate": 1.0
+    }
+  },
+  "max_requests": 10,
+  "performance": {
+    "attempts": 10,
+    "ok": 10,
+    "timed_rows": 10,
+    "wall_seconds": 17.66332370902819,
+    "latency_seconds": {
+      "min": 0.9724960410094354,
+      "mean": 1.7663323709028191,
+      "max": 2.472052375000203,
+      "p50": 1.7475134580017766,
+      "p90": 2.3581605420040432,
+      "p95": 2.472052375000203,
+      "p99": 2.472052375000203
+    },
+    "attempts_per_second": 0.5661448640545911,
+    "ok_per_second": 0.5661448640545911,
+    "input_tokens": 4420,
+    "output_tokens": 209,
+    "output_tokens_per_second": 11.832427658740952
+  }
+}

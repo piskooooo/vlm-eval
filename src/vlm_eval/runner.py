@@ -18,9 +18,9 @@ SCORING = 'normalized-exact-truth-states-v1'
 def validate_request_limit(dataset, provider, max_requests):
     if max_requests is not None and (type(max_requests) is not int or max_requests <= 0 or len(dataset['manifest']['items']) > max_requests):
         raise ValueError('dataset exceeds --max-requests or limit is not a positive integer')
-    if provider.metadata.get('interface') == 'openai-responses':
+    if provider.metadata.get('interface') in ('openai-responses','nous-chat'):
         if max_requests is None:
-            raise OpenAIConfigurationError('OpenAI requires an explicit --max-requests limit')
+            raise OpenAIConfigurationError('Hosted evaluation requires an explicit --max-requests limit')
         for item in dataset['manifest']['items']:
             output_schema(tuple(item['truth']))
 
@@ -47,6 +47,8 @@ def finish_summary(summary):
 def run(dataset, provider, *, max_requests=None, metadata=None):
     validate_request_limit(dataset, provider, max_requests)
     is_openai = provider.metadata.get('interface') == 'openai-responses'
+    is_nous = provider.metadata.get('interface') == 'nous-chat'
+    hosted = is_openai or is_nous
     manifest = dataset['manifest']
     report = {
         'schema_version': 1, 'tool_version': __version__, 'run_id': str(uuid4()),
@@ -66,7 +68,7 @@ def run(dataset, provider, *, max_requests=None, metadata=None):
         raw, prediction, status = None, {}, 'ok'
         error_code = None
         try:
-            kwargs = {'fields': tuple(item['truth'])} if is_openai else {}
+            kwargs = {'fields': tuple(item['truth'])} if hosted else {}
             raw = provider.generate(manifest['prompt'], dataset['images'][item['id']], **kwargs)
         except OpenAIRequestError as exc:
             status, error_code = 'request_error', exc.code
@@ -74,7 +76,7 @@ def run(dataset, provider, *, max_requests=None, metadata=None):
             status = 'request_error'
         if status == 'ok':
             try:
-                if is_openai:
+                if hosted:
                     prediction = provider.parse_response(raw, tuple(item['truth']))
                 elif provider.metadata.get('interface') == 'llama-cpp-chat':
                     choices = raw['choices']
@@ -83,7 +85,7 @@ def run(dataset, provider, *, max_requests=None, metadata=None):
                     content = choices[0]['message']['content']
                 else:
                     content = raw['message']['content']
-                if not is_openai:
+                if not hosted:
                     prediction = parse_json(content)
                 if not isinstance(prediction, dict) or any(v is not None and not isinstance(v, str) for v in prediction.values()):
                     raise ValueError('expected string or null fields')
@@ -105,9 +107,11 @@ def run(dataset, provider, *, max_requests=None, metadata=None):
                         usage[key] = raw['usage'][key]
         if is_openai and isinstance(raw, dict):
             usage = usage_metrics(raw)
+        if is_nous and isinstance(raw, dict):
+            usage = raw['usage']
         report['rows'].append({
             'id': item['id'], 'truth': item['truth'], 'status': status,
-            **({'error_code': error_code} if is_openai else {}),
+            **({'error_code': error_code} if hosted else {}),
             'images': [{k: v for k, v in image.items() if k != 'bytes'} for image in dataset['images'][item['id']]],
             'raw': raw, 'prediction': prediction, 'scores': scores,
             'wall_seconds': time.perf_counter() - started, 'provider_metrics': usage,
