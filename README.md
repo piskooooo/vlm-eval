@@ -88,6 +88,54 @@ outcomes and a regression test is a useful starting point. Include provenance
 and redistribution terms for new images. Keep keys and private runs out of issues.
 See the [changelog](CHANGELOG.md).
 
+## Compare two runs offline
+
+Use `compare DATASET BASELINE CANDIDATE --by model|prompt --out NEW_FILE`.
+Supply the baseline dataset with its images and two original v1 run reports.
+To try both modes from the repository root, generate synthetic answers for the
+three shapes. The script requires a fresh `runs/paired` directory and creates it
+for you. No credentials or model service are needed.
+
+```sh
+.venv/bin/python examples/paired.py
+.venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/model.json --by model --out runs/model.json
+.venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/prompt.json --by prompt --out runs/prompt.json
+```
+
+| Synthetic color results | Baseline | Candidate | Gains | Regressions |
+|---|---:|---:|---:|---:|
+| Model | 2/3 | 2/3 | 1 | 1 |
+| Prompt | 2/3 | 3/3 | 1 | 0 |
+
+Inspect `rows[].fields.color` in the model comparison. Item 001 improved and
+002 regressed. These answers are scripted to demonstrate the calculation.
+
+- **Model** requires different recorded model names and the same prompt.
+  If other provider metadata differs, stderr and `configuration_changed`
+  flag a comparison of whole systems. Check the source settings before
+  attributing the difference to the model.
+- **Prompt** requires different prompt text, identical model name and identical
+  recorded provider configuration. Run the candidate with a copy of the dataset
+  containing the new prompt. Keep the original manifest as the comparison input.
+- Both modes require distinct run IDs, matching dataset ID, item IDs, truth
+  states and values, and ordered image paths and hashes. Item order and version
+  strings may differ. Each source manifest digest is checked independently.
+  Derived rescore files lack the original run evidence and cannot be used here.
+
+The CLI recomputes scores from trusted saved predictions and statuses, ignoring
+saved totals. Each field counts `gain`, `regression`, `both_pass`, `both_fail`
+and `skip`. Unknowns are skipped. Request errors and invalid responses fail every
+scoreable field and are counted separately once per item per side in `failures`.
+The rates use the same `scored` denominator. `delta` is candidate minus baseline
+as a fraction, so 0.1 means ten percentage points. Rates and delta are null
+when all labels are unknown. These are descriptive results, with no significance
+test or control over unrecorded server settings.
+
+The JSON includes source, manifest, prompt and configuration hashes, model names,
+item IDs and outcomes. Review identifiers before sharing. Exit 0 means both runs
+had only successful responses, 1 means the comparison includes response or request
+failures, and 2 means invalid input or an output error. Existing files are preserved.
+
 ## Configure
 
 Ollama defaults to `http://127.0.0.1:11434`; llama.cpp defaults to

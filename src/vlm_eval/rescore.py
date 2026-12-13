@@ -4,8 +4,7 @@ from .dataset import digest, manifest_digest, parse_json, text
 from .runner import SCORING, finish_summary, score_row
 
 
-def rescore(dataset, source):
-    report = parse_json(source)
+def validate_run(dataset, report):
     manifest = dataset['manifest']
     if (not isinstance(report, dict) or type(report.get('schema_version')) is not int
             or report['schema_version'] != 1 or report.get('scoring') != SCORING
@@ -43,6 +42,13 @@ def rescore(dataset, source):
     if pending or manifest_digest(prior) != previous.get('manifest_sha256'):
         raise ValueError('incomplete or inconsistent run')
 
+    return by_id
+
+
+def rescore(dataset, source):
+    report = parse_json(source)
+    by_id = validate_run(dataset, report)
+    manifest = dataset['manifest']
     rows, summary = [], {}
     for item in manifest['items']:
         row = by_id[item['id']]

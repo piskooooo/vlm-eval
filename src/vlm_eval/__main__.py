@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import sys
 
+from .compare import ComparisonError, compare
 from .dataset import load_dataset
 from .providers import Ollama, LlamaCpp
 from .rescore import rescore
@@ -21,6 +22,12 @@ def main(argv=None):
     offline.add_argument('dataset', type=Path)
     offline.add_argument('report', type=Path)
     offline.add_argument('--out', required=True, type=Path)
+    pair = commands.add_parser('compare', help='compare two saved runs offline against a baseline dataset')
+    pair.add_argument('dataset', type=Path)
+    pair.add_argument('baseline', type=Path)
+    pair.add_argument('candidate', type=Path)
+    pair.add_argument('--by', required=True, choices=['model', 'prompt'])
+    pair.add_argument('--out', required=True, type=Path)
     evaluate = commands.add_parser('run', help='make one model request per dataset item')
     evaluate.add_argument('dataset', type=Path)
     evaluate.add_argument('--provider', choices=['ollama', 'llama-cpp', 'openai'], default='ollama')
@@ -37,7 +44,11 @@ def main(argv=None):
         if args.command == 'validate':
             print(json.dumps({'valid': True, 'items': len(dataset['manifest']['items']), 'manifest_sha256': dataset['manifest_sha256']}))
             return 0
-        if args.command == 'rescore':
+        if args.command == 'compare':
+            report = compare(dataset, args.baseline.read_bytes(), args.candidate.read_bytes(), args.by)
+            if report['configuration_changed']:
+                print('Provider configuration also differs. Interpret as a system comparison.', file=sys.stderr)
+        elif args.command == 'rescore':
             report = rescore(dataset, args.report.read_bytes())
         else:
             if args.provider == 'openai':
@@ -61,8 +72,10 @@ def main(argv=None):
             json.dump(report, target, indent=2, ensure_ascii=False, allow_nan=False)
             target.write('\n')
         print(json.dumps(report['summary']))
+        if args.command == 'compare':
+            return int(any(sum(counts.values()) for counts in report['failures'].values()))
         return 1 if any(row['status'] != 'ok' for row in report['rows']) else 0
-    except OpenAIConfigurationError as exc:
+    except (ComparisonError, OpenAIConfigurationError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     except (OSError, ValueError, TypeError):
