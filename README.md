@@ -24,8 +24,8 @@ Ollama remains mock-tested only. These are not general accuracy claims.
   example smoke test. Other combinations remain unverified. Use a vision
   model already installed on your own server for the local adapters. The hosted
   OpenAI adapter has the bounded live evidence linked above. Model aliases can change;
-  retain model digest, quantization and server version separately when comparing
-  runs. Server defaults such as context size and thinking are not pinned here.
+  [Record the inference environment](#record-the-inference-environment) to track
+  model identity and server settings across runs.
 
 ## Install
 
@@ -88,11 +88,60 @@ outcomes and a regression test is a useful starting point. Include provenance
 and redistribution terms for new images. Keep keys and private runs out of issues.
 See the [changelog](CHANGELOG.md).
 
+## Record the inference environment
+
+Use the optional [metadata file](examples/metadata.json) to describe the system
+running the model. The example values are fictional. Check the format offline:
+
+```sh
+.venv/bin/vlm-eval validate examples/shapes/dataset.json --metadata examples/metadata.json
+```
+
+Copy the example to an ignored file such as `data/my-run.json`, replace the
+example values and remove unknown fields. Append `--metadata data/my-run.json`
+to your usual `run` command. Use the inference server's hardware even when
+running the CLI elsewhere. For a hosted model you might know only the revision.
+Omit the flag entirely if there is nothing to declare.
+
+**Recording only.** The evaluator does not inspect hardware, load weights, change
+server settings, or send these declarations to the provider. Set actual client
+options such as seed, temperature and token limits with the existing CLI flags.
+The report keeps those under `provider`. Pin the actual model and projector
+artifacts separately and record their SHA-256 digests when available.
+
+### Metadata schema
+
+Supply a UTF-8 JSON object up to 64 KiB with integer `schema_version` 1 and one
+or more of the fields below. Omit unavailable values. Duplicate and unrecognized
+keys, nulls and incorrect types are rejected before a model request.
+
+| Fields | Format |
+|---|---|
+| `revision`, `quantization`, `projector_quantization` | Labels, e.g. `Q4_K_M` or `F16` for precision |
+| `model_sha256`, `projector_sha256` | 64 lowercase hexadecimal characters each |
+| `cpu`, `accelerator`, `architecture`, `os` | Labels for the inference host |
+| `runtime`, `runtime_version`, `backend`, `kv_cache_type` | Labels for the server and inference engine |
+| `memory_gib`, `accelerator_memory_gib`, `accelerator_count` | Positive whole numbers, using per-device dedicated memory for the accelerator field |
+| `context_tokens`, `batch_size`, `threads`, `parallel_slots` | Positive integers |
+| `gpu_layers` | Nonnegative integer |
+| `thinking`, `flash_attention` | JSON booleans |
+
+Labels start with an ASCII letter or digit and may also contain internal spaces
+and `_ . , + ( ) -`. Maximum length is 128 characters. Integers are capped at
+2147483647. For unified memory use `memory_gib` alone. Keep credentials, private
+identifiers, paths and addresses out of labels. The report stores them verbatim.
+
+The v1 run includes `reproducibility` and its `reproducibility_sha256` when
+supplied. The digest covers compact, sorted-key UTF-8 JSON of the declaration
+only. Validation prints this digest. Rescoring and comparison verify it and
+retain the digest without copying hardware labels. A match cannot verify the
+declared facts, authenticate a report or guarantee deterministic output.
+
 ## Compare two runs offline
 
-Use `compare DATASET BASELINE CANDIDATE --by model|prompt --out NEW_FILE`.
+Use `compare DATASET BASELINE CANDIDATE --by model|prompt|configuration --out NEW_FILE`.
 Supply the baseline dataset with its images and two original v1 run reports.
-To try both modes from the repository root, generate synthetic answers for the
+To try all three modes from the repository root, generate synthetic answers for the
 three shapes. The script requires a fresh `runs/paired` directory and creates it
 for you. No credentials or model service are needed.
 
@@ -100,12 +149,14 @@ for you. No credentials or model service are needed.
 .venv/bin/python examples/paired.py
 .venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/model.json --by model --out runs/model.json
 .venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/prompt.json --by prompt --out runs/prompt.json
+.venv/bin/vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/configuration.json --by configuration --out runs/configuration.json
 ```
 
 | Synthetic color results | Baseline | Candidate | Gains | Regressions |
 |---|---:|---:|---:|---:|
 | Model | 2/3 | 2/3 | 1 | 1 |
 | Prompt | 2/3 | 3/3 | 1 | 0 |
+| Configuration | 2/3 | 3/3 | 1 | 0 |
 
 Inspect `rows[].fields.color` in the model comparison. Item 001 improved and
 002 regressed. These answers are scripted to demonstrate the calculation.
@@ -115,9 +166,16 @@ Inspect `rows[].fields.color` in the model comparison. Item 001 improved and
   flag a comparison of whole systems. Check the source settings before
   attributing the difference to the model.
 - **Prompt** requires different prompt text, identical model name and identical
-  recorded provider configuration. Run the candidate with a copy of the dataset
+  recorded provider configuration and declarations. Run the candidate with a copy of the dataset
   containing the new prompt. Keep the original manifest as the comparison input.
-- Both modes require distinct run IDs, matching dataset ID, item IDs, truth
+- **Configuration** requires the same model name and prompt, the same declared
+  field names and at least one different provider setting or declaration. The
+  example changes only the simulated quantization. Inspect `metadata_changes`
+  for changed declaration names and check both source reports for their values.
+  If multiple settings changed, the comparison cannot isolate their effects.
+- Two older reports without declarations still work. If only one run has
+  metadata, model comparison flags the difference and the other modes refuse it.
+- All modes require distinct run IDs, matching dataset ID, item IDs, truth
   states and values, and ordered image paths and hashes. Item order and version
   strings may differ. Each source manifest digest is checked independently.
   Derived rescore files lack the original run evidence and cannot be used here.
@@ -270,6 +328,7 @@ report.json
   dataset: id, version, canonical manifest SHA-256
   provider: requested model, interface, generation settings, timeout, retry policy
   prompt, scoring
+  reproducibility, reproducibility_sha256 (optional)
   rows[]: id, image paths/hashes, truth, raw response, parsed prediction,
           status, field scores, measured wall_seconds, provider_metrics
   summary: per-field pass/fail/skip/rate

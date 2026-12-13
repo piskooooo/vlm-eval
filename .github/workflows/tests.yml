@@ -21,3 +21,5 @@ jobs:
       - run: python examples/paired.py
       - run: vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/model.json --by model --out runs/model.json
       - run: vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/prompt.json --by prompt --out runs/prompt.json
+      - run: vlm-eval validate examples/shapes/dataset.json --metadata examples/metadata.json
+      - run: vlm-eval compare examples/shapes/dataset.json runs/paired/baseline.json runs/paired/configuration.json --by configuration --out runs/configuration.json

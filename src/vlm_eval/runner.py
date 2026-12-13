@@ -4,7 +4,8 @@ import time
 from http.client import HTTPException
 from uuid import uuid4
 
-from .dataset import parse_json
+from .dataset import manifest_digest, parse_json
+from .metadata import validate_metadata
 from .scoring import TruthField, TruthState, score_exact, score_truth_field
 from . import __version__
 from .openai_provider import OpenAIConfigurationError, OpenAIRequestError, OpenAIResponseError, output_schema, usage_metrics
@@ -42,7 +43,7 @@ def finish_summary(summary):
         counter['rate'] = counter['pass'] / total if total else None
 
 
-def run(dataset, provider, *, max_requests=None):
+def run(dataset, provider, *, max_requests=None, metadata=None):
     validate_request_limit(dataset, provider, max_requests)
     is_openai = provider.metadata.get('interface') == 'openai-responses'
     manifest = dataset['manifest']
@@ -54,6 +55,9 @@ def run(dataset, provider, *, max_requests=None):
         'provider': provider.metadata, 'prompt': manifest['prompt'],
         'scoring': SCORING, 'rows': [], 'summary': {},
     }
+    if metadata is not None:
+        report['reproducibility'] = validate_metadata(metadata)
+        report['reproducibility_sha256'] = manifest_digest(report['reproducibility'])
     if max_requests is not None:
         report['max_requests'] = max_requests
     for item in manifest['items']:

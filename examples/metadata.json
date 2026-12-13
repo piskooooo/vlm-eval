@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "revision": "example-build-1",
+  "quantization": "Q4_K_M",
+  "projector_quantization": "F16",
+  "architecture": "arm64",
+  "cpu": "Example CPU",
+  "accelerator": "Example integrated GPU",
+  "accelerator_count": 1,
+  "memory_gib": 32,
+  "runtime": "llama.cpp",
+  "runtime_version": "example-1",
+  "backend": "Metal",
+  "context_tokens": 8192,
+  "batch_size": 512,
+  "threads": 4,
+  "parallel_slots": 1,
+  "thinking": false,
+  "flash_attention": true
+}

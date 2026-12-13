@@ -3,6 +3,7 @@ import json
 
 from . import __version__
 from .dataset import digest, parse_json, text
+from .metadata import MetadataError
 from .rescore import validate_run
 from .runner import SCORING, score_row
 
@@ -24,6 +25,8 @@ def _read(dataset, source, allow_prompt_change=False):
         manifest = dict(manifest, prompt=report['prompt'])
     try:
         rows = validate_run(dict(dataset, manifest=manifest), report)
+    except MetadataError:
+        raise
     except ValueError as exc:
         raise ComparisonError('check run schema, prompt, item IDs, fields and ordered images') from exc
     if any(rows[item['id']]['truth'] != item['truth'] for item in manifest['items']):
@@ -36,7 +39,9 @@ def _read(dataset, source, allow_prompt_change=False):
         'configuration_sha256': digest(json.dumps(config, sort_keys=True).encode()),
         'interface': provider['interface'], 'model': provider['model'],
     }
-    return identity, rows
+    if 'reproducibility' in report:
+        identity['reproducibility_sha256'] = report['reproducibility_sha256']
+    return identity, rows, report.get('reproducibility', {})
 
 
 def _transition(before, after):
@@ -48,14 +53,19 @@ def _transition(before, after):
 
 
 def compare(dataset, baseline, candidate, by):
-    left, old = _read(dataset, baseline)
-    right, new = _read(dataset, candidate, allow_prompt_change=by == 'prompt')
-    changed = left['configuration_sha256'] != right['configuration_sha256']
-    if by not in ('model', 'prompt') or left['run_id'] == right['run_id']:
+    left, old, first = _read(dataset, baseline)
+    right, new, second = _read(dataset, candidate, allow_prompt_change=by == 'prompt')
+    differences = sorted(key for key in (first.keys() | second.keys()) - {'schema_version'}
+                         if first.get(key) != second.get(key))
+    changed = bool(differences) or left['configuration_sha256'] != right['configuration_sha256']
+    if by not in ('model', 'prompt', 'configuration') or left['run_id'] == right['run_id']:
         raise ComparisonError('expected distinct runs and a comparison axis')
     if by == 'prompt':
         if changed or left['model'] != right['model'] or left['prompt_sha256'] == right['prompt_sha256']:
             raise ComparisonError('expected different prompts and identical model configuration')
+    elif by == 'configuration':
+        if left['model'] != right['model'] or not changed or first.keys() != second.keys():
+            raise ComparisonError('expected same model, same metadata fields and different settings')
     elif left['model'] == right['model']:
         raise ComparisonError('expected different models')
 
@@ -92,6 +102,7 @@ def compare(dataset, baseline, candidate, by):
     return {
         'comparison_schema_version': 1, 'tool_version': __version__, 'scoring': SCORING,
         'by': by, 'dataset_id': dataset['manifest']['dataset_id'],
+        'metadata_changes': differences,
         'baseline': left, 'candidate': right, 'configuration_changed': changed,
         'summary': summary, 'failures': failures, 'rows': rows,
     }

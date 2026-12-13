@@ -6,7 +6,8 @@ from pathlib import Path
 import sys
 
 from .compare import ComparisonError, compare
-from .dataset import load_dataset
+from .dataset import load_dataset, manifest_digest
+from .metadata import MetadataError, load_metadata
 from .providers import Ollama, LlamaCpp
 from .rescore import rescore
 from .runner import run, validate_request_limit
@@ -26,7 +27,7 @@ def main(argv=None):
     pair.add_argument('dataset', type=Path)
     pair.add_argument('baseline', type=Path)
     pair.add_argument('candidate', type=Path)
-    pair.add_argument('--by', required=True, choices=['model', 'prompt'])
+    pair.add_argument('--by', required=True, choices=['model', 'prompt', 'configuration'])
     pair.add_argument('--out', required=True, type=Path)
     evaluate = commands.add_parser('run', help='make one model request per dataset item')
     evaluate.add_argument('dataset', type=Path)
@@ -38,16 +39,23 @@ def main(argv=None):
     evaluate.add_argument('--max-tokens', type=int, default=512, help='per-request output cap (default 512); OpenAI includes reasoning tokens, minimum 16')
     evaluate.add_argument('--max-requests', type=int, help='maximum requests; required for OpenAI; oversized datasets fail before any calls')
     evaluate.add_argument('--timeout', type=float, default=120.0, help='per-network-operation timeout in seconds (default 120); no retries')
+    for command in (validate, evaluate):
+        command.add_argument('--metadata', type=Path, help='JSON declarations about the inference system (record only)')
     args = parser.parse_args(argv)
     try:
         dataset = load_dataset(args.dataset)
+        metadata = load_metadata(args.metadata) if getattr(args, 'metadata', None) else None
         if args.command == 'validate':
-            print(json.dumps({'valid': True, 'items': len(dataset['manifest']['items']), 'manifest_sha256': dataset['manifest_sha256']}))
+            receipt = {'valid': True, 'items': len(dataset['manifest']['items']),
+                       'manifest_sha256': dataset['manifest_sha256']}
+            if metadata is not None:
+                receipt['reproducibility_sha256'] = manifest_digest(metadata)
+            print(json.dumps(receipt))
             return 0
         if args.command == 'compare':
             report = compare(dataset, args.baseline.read_bytes(), args.candidate.read_bytes(), args.by)
-            if report['configuration_changed']:
-                print('Provider configuration also differs. Interpret as a system comparison.', file=sys.stderr)
+            if args.by == 'model' and report['configuration_changed']:
+                print('Recorded configuration also differs. Interpret as a system comparison.', file=sys.stderr)
         elif args.command == 'rescore':
             report = rescore(dataset, args.report.read_bytes())
         else:
@@ -68,14 +76,14 @@ def main(argv=None):
         fd = os.open(args.out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'w', encoding='utf-8') as target:
             if args.command == 'run':
-                report = run(dataset, provider, max_requests=args.max_requests)
+                report = run(dataset, provider, max_requests=args.max_requests, metadata=metadata)
             json.dump(report, target, indent=2, ensure_ascii=False, allow_nan=False)
             target.write('\n')
         print(json.dumps(report['summary']))
         if args.command == 'compare':
             return int(any(sum(counts.values()) for counts in report['failures'].values()))
         return 1 if any(row['status'] != 'ok' for row in report['rows']) else 0
-    except (ComparisonError, OpenAIConfigurationError) as exc:
+    except (ComparisonError, MetadataError, OpenAIConfigurationError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     except (OSError, ValueError, TypeError):

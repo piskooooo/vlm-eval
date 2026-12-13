@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased (0.4.0.dev0)
+
+- Record optional model and projector hashes, quantization, hardware and inference
+  settings with `run --metadata`. Check the file offline with `validate --metadata`.
+- Compare configurations under one model name and prompt. Prompt comparisons
+  require matching declarations. Existing v1 runs remain readable.
+
 ## 0.3.0 — 2026-12-12
 
 - Compare saved model or prompt runs offline with paired per-field outcomes,

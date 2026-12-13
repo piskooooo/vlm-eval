@@ -1,6 +1,7 @@
 """Join a trusted saved run to revised annotations without model access."""
 from . import __version__
 from .dataset import digest, manifest_digest, parse_json, text
+from .metadata import check_record
 from .runner import SCORING, finish_summary, score_row
 
 
@@ -11,6 +12,7 @@ def validate_run(dataset, report):
             or report.get('prompt') != manifest['prompt'] or not text(report.get('run_id'))
             or not isinstance(report.get('rows'), list)):
         raise ValueError('incompatible run')
+    check_record(report)
     previous = report.get('dataset')
     if (not isinstance(previous, dict) or previous.get('id') != manifest['dataset_id']
             or not text(previous.get('version'))):
@@ -57,6 +59,8 @@ def rescore(dataset, source):
     finish_summary(summary)
     return {
         'rescore_schema_version': 1, 'tool_version': __version__, 'scoring': SCORING,
+        **({'reproducibility_sha256': report['reproducibility_sha256']}
+           if 'reproducibility' in report else {}),
         'source_run_id': report['run_id'], 'source_sha256': digest(source),
         'dataset': {'id': manifest['dataset_id'], 'version': manifest['version'],
                     'manifest_sha256': dataset['manifest_sha256']},
