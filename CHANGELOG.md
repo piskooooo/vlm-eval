@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.3.0.dev0)
+## 0.3.0 — 2026-12-12
 
 - Compare saved model or prompt runs offline with paired per-field outcomes,
   accuracy changes, request failures and evidence checks.
