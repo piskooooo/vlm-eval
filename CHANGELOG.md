@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.5.0.dev0)
+## 0.5.0 — 2026-12-12
 
 - Report serial client latency percentiles, throughput and token totals. Recompute
   them offline for saved runs with `stats`.
