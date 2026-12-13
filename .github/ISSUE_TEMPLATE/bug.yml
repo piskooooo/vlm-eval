@@ -1,0 +1,39 @@
+name: Bug report
+description: Reproduce a problem with installation, evaluation or a saved report.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic examples. Leave out keys, private images, service addresses and raw reports.
+        Report sensitive issues through the [security policy](https://github.com/piskooooo/vlm-eval/security/policy).
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment
+      description: Include the GitHub tag or commit, Python version and operating system.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a sanitized command and the smallest example you can share.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How did you encounter the problem?
+      options:
+        - Installation or offline command
+        - Mocked provider
+        - Ollama
+        - llama.cpp
+        - OpenAI
+        - Other

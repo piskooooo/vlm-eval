@@ -1,17 +1,37 @@
 # vlm-eval
 
-A small evaluator for structured vision-model answers: load local images and
-human-labeled truth, call a vision model once per item, and save field-level
-scores together with the evidence needed to interpret them.
+[![Offline tests](https://github.com/piskooooo/vlm-eval/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/piskooooo/vlm-eval/actions/workflows/tests.yml)
+[![Latest release](https://img.shields.io/github/v/release/piskooooo/vlm-eval)](https://github.com/piskooooo/vlm-eval/releases/latest)
 
-**MIT licensed.** Three-image live smoke evaluations passed using
+**Compare structured answers from vision-language models, one field at a time.**
+Use this Python CLI to score images with Ollama, llama.cpp or OpenAI, then
+compare saved runs offline. You can change labels and rescore without paying
+for another inference pass.
+
+Two models can get the same score and make different mistakes. In the
+[scripted example](#compare-two-runs-offline), each gets two colors right.
+
+| Image | Expected | Baseline | Candidate | Change |
+|---|---|---|---|---|
+| 001 | Red | Blue | Red | Gain |
+| 002 | Green | Green | Red | Regression |
+| 003 | Blue | Blue | Blue | Both correct |
+
+These answers are synthetic. Run the example without a model or API key.
+
+[Install](#install) · [Try it offline](#try-it-offline) · [Compare runs](#compare-two-runs-offline) · [Analyze performance](#analyze-performance-offline) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
+
+Maintained by Arthur Pisko Jr. at [Fat Cat Finance](https://fatcat.finance/).
+[MIT licensed](LICENSE). Python 3.11+ with no third-party runtime dependencies.
+
+Three-image live smoke evaluations passed using
 [Gemma 4 on llama.cpp](docs/live-evaluation-2026-10-30.md) and
 [OpenAI GPT-5.4 mini](docs/openai-live-evaluation-2026-10-30.md).
 Ollama remains mock-tested only. These are not general accuracy claims.
 
 ## Scope and supported interface
 
-- Python 3.11 or newer; currently validated on Python 3.11, macOS arm64.
+- Python 3.11 or newer. Offline CI runs on Ubuntu with Python 3.11 and 3.13.
 - Three interfaces: Ollama `POST /api/chat` (default), llama.cpp
   `POST /v1/chat/completions` via `--provider llama-cpp`, and hosted OpenAI
   `POST /v1/responses` via `--provider openai`; non-streaming JSON answers.
@@ -29,7 +49,22 @@ Ollama remains mock-tested only. These are not general accuracy claims.
 
 ## Install
 
-From this repository, using Python 3.11+:
+**Install from this GitHub repository.** The package named `vlm-eval` on
+PyPI belongs to another project with the same command name. Use a fresh
+virtual environment to avoid mixing them.
+
+On macOS or Linux with Git and Python 3.11+, start in a directory where you
+want a new checkout. If you already have the source, start at the virtual
+environment step in the repository root.
+
+```sh
+git clone https://github.com/piskooooo/vlm-eval.git
+cd vlm-eval
+```
+
+You can also extract the source distribution from the
+[latest GitHub release](https://github.com/piskooooo/vlm-eval/releases/latest)
+and run the following from the extracted directory.
 
 ```sh
 python3 -m venv .venv
