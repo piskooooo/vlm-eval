@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.2.0.dev0)
+## 0.2.0 — 2026-12-12
 
 - Added offline rescoring of saved v1 predictions against corrected annotations.
   The CLI checks dataset, prompt, fields and ordered images before writing.
