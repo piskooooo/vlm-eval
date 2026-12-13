@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.4.0.dev0)
+## 0.4.0 — 2026-12-12
 
 - Record optional model and projector hashes, quantization, hardware and inference
   settings with `run --metadata`. Check the file offline with `validate --metadata`.
