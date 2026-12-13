@@ -45,6 +45,49 @@ Tests use Python's standard library:
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
+## Try it offline
+
+From the repository root after installation, replay the included three-item
+[shapes run](docs/openai-live-evaluation-2026-10-30.md). No keys, server or
+model downloads are needed.
+
+```sh
+.venv/bin/vlm-eval rescore examples/shapes/dataset.json docs/reports/shapes-openai-2026-10-30.json --out runs/replay.json
+```
+
+Expect three passes each for color and shape. Choose a new output name on repeat.
+To see a score change, copy the manifest beside the original, change one color
+truth to `{"state":"unknown"}`, increment the version string and rerun with that
+copy and a fresh output path. Color now has two passes and one skip.
+
+### Correct labels without repeating inference
+
+Use `rescore DATASET RUN --out NEW_FILE` with a trusted v1 run. Keep the original
+report. You can change truth states, values, dataset version and item order.
+The dataset ID, prompt, item IDs, field sets and each item's ordered image paths
+and SHA-256 hashes must still match. The original manifest digest is checked
+against the run's recorded labels. Hashes detect mismatches but cannot authenticate
+a report. The saved predictions and statuses are trusted. Raw replies are never
+parsed again, and existing scores and totals are ignored.
+
+The separate result includes `rescore_schema_version`, tool and scoring versions,
+source run ID and file SHA-256, revised dataset identity, per-item statuses,
+field scores and summary. It contains no raw replies, but scores may expose
+labels and predictions. Keep it private by default. Always rescore from a run.
+Exit 0 means all requests originally succeeded, even if answers were wrong.
+Exit 1 preserves original request or response failures in a completed result.
+Exit 2 signals invalid input or a file error.
+
+For reproducible comparisons, rescore every run on one frozen annotation version.
+Keep alternate views of the same subject together when splitting development and
+held-out examples. Count both newly correct and newly wrong answers by item ID
+alongside changes in skips. Evaluate prompt changes with fresh runs.
+
+Contributions are welcome. A small synthetic failure case with expected field
+outcomes and a regression test is a useful starting point. Include provenance
+and redistribution terms for new images. Keep keys and private runs out of issues.
+See the [changelog](CHANGELOG.md).
+
 ## Configure
 
 Ollama defaults to `http://127.0.0.1:11434`; llama.cpp defaults to

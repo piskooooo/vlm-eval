@@ -10,6 +10,9 @@ from . import __version__
 from .openai_provider import OpenAIConfigurationError, OpenAIRequestError, OpenAIResponseError, output_schema, usage_metrics
 
 
+SCORING = 'normalized-exact-truth-states-v1'
+
+
 def validate_request_limit(dataset, provider, max_requests):
     if max_requests is not None and (type(max_requests) is not int or max_requests <= 0 or len(dataset['manifest']['items']) > max_requests):
         raise ValueError('dataset exceeds --max-requests or limit is not a positive integer')
@@ -18,6 +21,25 @@ def validate_request_limit(dataset, provider, max_requests):
             raise OpenAIConfigurationError('OpenAI requires an explicit --max-requests limit')
         for item in dataset['manifest']['items']:
             output_schema(tuple(item['truth']))
+
+
+def score_row(truth_fields, prediction, status, summary):
+    scores = {}
+    for field, truth in truth_fields.items():
+        typed = TruthField(TruthState(truth['state']), truth.get('value'))
+        score = score_truth_field(typed, prediction.get(field), score_exact)
+        if score is not None and (status != 'ok' or field not in prediction):
+            score = {**score, 'pass': False, 'outcome': status if status != 'ok' else 'missing_field'}
+        scores[field] = score
+        counter = summary.setdefault(field, {'pass': 0, 'fail': 0, 'skip': 0})
+        counter['skip' if score is None else 'pass' if score['pass'] else 'fail'] += 1
+    return scores
+
+
+def finish_summary(summary):
+    for counter in summary.values():
+        total = counter['pass'] + counter['fail']
+        counter['rate'] = counter['pass'] / total if total else None
 
 
 def run(dataset, provider, *, max_requests=None):
@@ -30,7 +52,7 @@ def run(dataset, provider, *, max_requests=None):
         'dataset': {'id': manifest['dataset_id'], 'version': manifest['version'],
                     'manifest_sha256': dataset['manifest_sha256']},
         'provider': provider.metadata, 'prompt': manifest['prompt'],
-        'scoring': 'normalized-exact-truth-states-v1', 'rows': [], 'summary': {},
+        'scoring': SCORING, 'rows': [], 'summary': {},
     }
     if max_requests is not None:
         report['max_requests'] = max_requests
@@ -66,15 +88,7 @@ def run(dataset, provider, *, max_requests=None):
                 prediction, status, error_code = {}, 'invalid_response', exc.code
             except (ValueError, KeyError, TypeError):
                 prediction, status = {}, 'invalid_response'
-        scores = {}
-        for field, truth in item['truth'].items():
-            typed = TruthField(TruthState(truth['state']), truth.get('value'))
-            score = score_truth_field(typed, prediction.get(field), score_exact)
-            if score is not None and (status != 'ok' or field not in prediction):
-                score = {**score, 'pass': False, 'outcome': status if status != 'ok' else 'missing_field'}
-            scores[field] = score
-            counter = report['summary'].setdefault(field, {'pass': 0, 'fail': 0, 'skip': 0})
-            counter['skip' if score is None else 'pass' if score['pass'] else 'fail'] += 1
+        scores = score_row(item['truth'], prediction, status, report['summary'])
         usage = {}
         if isinstance(raw, dict):
             for key in ('prompt_eval_count', 'eval_count', 'total_duration', 'load_duration', 'prompt_eval_duration', 'eval_duration'):
@@ -93,8 +107,6 @@ def run(dataset, provider, *, max_requests=None):
             'raw': raw, 'prediction': prediction, 'scores': scores,
             'wall_seconds': time.perf_counter() - started, 'provider_metrics': usage,
         })
-    for counter in report['summary'].values():
-        total = counter['pass'] + counter['fail']
-        counter['rate'] = counter['pass'] / total if total else None
+    finish_summary(report['summary'])
     report['finished_at'] = datetime.now(timezone.utc).isoformat()
     return report

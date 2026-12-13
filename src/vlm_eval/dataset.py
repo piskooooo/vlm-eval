@@ -90,5 +90,9 @@ def load_dataset(path):
             if not (data.startswith(b'\x89PNG\r\n\x1a\n') or data.startswith(b'\xff\xd8\xff')):
                 raise ValueError('image signature is not PNG/JPEG')
             images[item['id']].append({'path': name, 'sha256': digest(data), 'bytes': data})
+    return {'manifest': raw, 'manifest_sha256': manifest_digest(raw), 'images': images}
+
+
+def manifest_digest(raw):
     canonical = json.dumps(raw, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
-    return {'manifest': raw, 'manifest_sha256': digest(canonical), 'images': images}
+    return digest(canonical)
