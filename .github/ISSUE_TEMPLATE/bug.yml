@@ -36,4 +36,5 @@ body:
         - Ollama
         - llama.cpp
         - OpenAI
+        - Nous Portal
         - Other

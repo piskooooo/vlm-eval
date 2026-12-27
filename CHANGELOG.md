@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Verify [all six Field Cards comparisons](docs/fieldcards.md) in one offline
+  command. The test suite checks per-card results and counts on every run.
+- Clarify which source version to use for each example in
+  [issue #1](https://github.com/piskooooo/vlm-eval/issues/1).
+
 ## 0.6.0 — 2026-12-12
 
 - Replay six [Field Cards comparisons](docs/fieldcards.md) from sanitized reports offline.

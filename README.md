@@ -31,9 +31,22 @@ Ollama remains mock-tested only. These are not general accuracy claims.
 
 ## Field Cards
 
-[Replay the 60-image comparison](docs/fieldcards.md) without an API key.
-Gemma 4 12B Q4 scored 115/118 fields and GPT-5.4 mini via Nous scored
-112/118. The systems missed different fields on these synthetic images.
+[Replay the 60-image comparison](docs/fieldcards.md) from saved answers. Gemma 4
+12B Q4 scored 115/118 fields and GPT-5.4 mini via Nous scored 112/118.
+The second system corrected three errors and introduced six. One card
+accounts for two of those regressions.
+
+From the root of the current checkout, verify all six comparisons with
+Python 3.11 or newer. This requires no installation, makes no model calls
+and writes no files.
+
+```sh
+PYTHONPATH=src python3 -B examples/replay_fieldcards.py
+```
+
+The [Hugging Face dataset](https://huggingface.co/datasets/piskooooo/fcf-vlm-eval)
+contains the images and labels. The checkout includes those inputs and the
+saved predictions, so no separate download is needed.
 
 [Try 60 synthetic images](examples/fieldcards/README.md) across six tasks.
 Extract invoice fields, identify objects, read signs, count shapes, compare
@@ -52,7 +65,7 @@ labels. Validation runs offline.
 - PNG/JPEG inputs, sent unchanged as base64. Signature checks are not full image
   decoding. No resizing, cropping, EXIF stripping, HEIC/MPO conversion or OCR stage.
 - Arbitrary named string/null output fields and explicit truth states.
-- No built-in benchmark, leaderboard, training, semantic similarity scoring,
+- No leaderboard, training, semantic similarity scoring,
   listing integrations, model installation, or service management.
 - The pinned Gemma 4 / llama.cpp combination in the run record has passed the
   example smoke test. See Field Cards above for the Nous run. Use a vision
@@ -76,9 +89,14 @@ git clone https://github.com/piskooooo/vlm-eval.git
 cd vlm-eval
 ```
 
-You can also extract the source distribution from the
-[latest GitHub release](https://github.com/piskooooo/vlm-eval/releases/latest)
-and run the following from the extracted directory.
+For an exact release, use a separate checkout or extract its source archive.
+The wheel installs only the CLI and library. For the original examples in
+[issue #1](https://github.com/piskooooo/vlm-eval/issues/1), use the
+[v0.5.0 color tutorial](https://github.com/piskooooo/vlm-eval/blob/v0.5.0/README.md#compare-two-runs-offline)
+or the [v0.6.0 Field Cards instructions](docs/fieldcards.md#reproduce-the-original-release).
+The one-command replay script is newer than v0.6.0.
+
+From the chosen source directory, install into a fresh environment.
 
 ```sh
 python3 -m venv .venv

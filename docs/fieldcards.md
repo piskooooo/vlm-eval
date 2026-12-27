@@ -12,16 +12,61 @@ The three-field difference hides nine changes in correctness.
 
 ## Replay offline
 
-From a [source checkout with the CLI installed](../README.md#install), run
-the following in a POSIX shell. Use a fresh output directory on repeat runs.
+Run this from the root of the current checkout with Python 3.11 or newer.
+It requires no installation and writes no files.
 
 ```sh
-reports=docs/reports/fieldcards
-mkdir -p runs/fieldcards-replay
-for task in documents objects signs counts positions uncertainty
-do
-  .venv/bin/vlm-eval compare "examples/fieldcards/$task.json" "$reports/$task-gemma.json" "$reports/$task-nous.json" --by model --out "runs/fieldcards-replay/$task.json"
-done
+PYTHONPATH=src python3 -B examples/replay_fieldcards.py
+```
+
+The script recomputes all six comparisons in memory. Use the original
+report files, since reformatting JSON changes its hash. It checks the input
+report hashes and identities, item outcomes, field summaries and failure
+counts against the saved comparisons. It exits with a nonzero status on
+a mismatch. A successful replay prints
+
+```text
+6 comparisons matched across 60 cards.
+Gemma 4 12B Q4 115/118  |  GPT-5.4 mini via Nous 112/118
+109 both correct, 0 both wrong, 3 gains, 6 regressions, 2 skipped
+6 regressions on 5 cards
+Skipped fields: 053.code, 057.code
+```
+
+Card [039](../examples/fieldcards/039.png) has two counting errors.
+The covered codes on 053 and 057 are unscored. The marks on both cards
+still count. This verifies the published scoring with no new model calls.
+It does not measure fresh inference speed or establish model rankings.
+
+### Reproduce the original release
+
+The script above was added after [v0.6.0](https://github.com/piskooooo/vlm-eval/releases/tag/v0.6.0).
+To reproduce that release exactly, start in a new directory and run
+
+```sh
+git clone --branch v0.6.0 --depth 1 https://github.com/piskooooo/vlm-eval.git
+cd vlm-eval
+python3 -m venv .venv
+.venv/bin/python -m pip install .
+```
+
+With the [CLI installed](../README.md#install) on v0.6.0 or the current
+checkout, run this POSIX shell loop. Each run writes individual JSON
+results to a fresh directory and prints its path on success.
+
+```sh
+(
+  reports=docs/reports/fieldcards
+  mkdir -p runs || exit $?
+  out=$(mktemp -d runs/fieldcards-replay.XXXXXX) || exit $?
+  for task in documents objects signs counts positions uncertainty
+  do
+    .venv/bin/vlm-eval compare "examples/fieldcards/$task.json" \
+      "$reports/$task-gemma.json" "$reports/$task-nous.json" \
+      --by model --out "$out/$task.json" || exit $?
+  done
+  printf 'Results in %s\n' "$out"
+)
 ```
 
 The [saved reports](reports/fieldcards) remove raw payloads and timestamps,

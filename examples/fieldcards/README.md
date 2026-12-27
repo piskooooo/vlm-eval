@@ -2,7 +2,10 @@
 
 Sixty original illustrations test six structured extraction tasks. Each manifest
 contains ten 640 × 480 RGB PNGs, one prompt and two fields per image.
-Use one task at a time. The files work with the vlm-eval 0.5.0 CLI.
+Use one task at a time, or [replay all six](../../docs/fieldcards.md)
+from the checked-in predictions. The manifests work with vlm-eval 0.5.0
+and 0.6.0. The [Hugging Face edition](https://huggingface.co/datasets/piskooooo/fcf-vlm-eval)
+provides the same 60 cards in Parquet format.
 
 | Example | Manifest | Requested fields | Scored fields |
 |---|---|---|---:|
@@ -19,10 +22,12 @@ Follow the [installation guide](../../README.md#install). Run from the repositor
 root. Validation checks the manifests and reads the images without calling a model.
 
 ```sh
-for task in documents objects signs counts positions uncertainty
-do
-  .venv/bin/vlm-eval validate "examples/fieldcards/$task.json" || break
-done
+(
+  for task in documents objects signs counts positions uncertainty
+  do
+    .venv/bin/vlm-eval validate "examples/fieldcards/$task.json" || exit $?
+  done
+)
 ```
 
 For a live run, choose an existing vision server and model you have permission

@@ -1,7 +1,10 @@
 # Local validation — 2026-10-30
 
-Current status: the initial release and OpenAI provider update are published.
-The latest implementation suite passed 28 tests, including a clean Python 3.11
+This page records the October 30 checks. See the [release history](release-checklist.md)
+and [Field Cards replay](fieldcards.md) for later evidence.
+
+At this checkpoint the initial release and OpenAI provider update were public.
+The implementation suite passed 28 tests, including a clean Python 3.11
 wheel installation. Both Gemma 4 / llama.cpp and OpenAI GPT-5.4 mini have
 three-image live smoke evidence. Ollama remains mock-tested only. The OpenAI run
 used three authorized paid requests; see the [live record](openai-live-evaluation-2026-10-30.md).

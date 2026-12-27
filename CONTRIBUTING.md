@@ -16,6 +16,18 @@ python3 -m venv .venv
 .venv/bin/vlm-eval rescore examples/shapes/dataset.json docs/reports/shapes-openai-2026-10-30.json --out runs/replay.json
 ```
 
+You can also check the saved Field Cards results from the root of the
+current checkout without installing the CLI, calling a model or writing files.
+
+```sh
+PYTHONPATH=src python3 -B examples/replay_fieldcards.py
+```
+
+Expect three gains, six regressions and two skipped fields.
+[Issue #1](https://github.com/piskooooo/vlm-eval/issues/1)
+welcomes reproduction reports. Include your Git tag or commit, OS, Python
+version and any differences in the counts. Share only the summary.
+
 Reinstall with `.venv/bin/python -m pip install .` after source changes.
 Choose a fresh output filename on repeat. Expect three passes for color
 and three for shape. The build may download setuptools. The tests use
