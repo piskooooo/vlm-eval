@@ -8,18 +8,50 @@ Use this Python CLI to score images with Ollama, llama.cpp, OpenAI or Nous Porta
 compare saved runs offline. You can change labels and rescore without paying
 for another inference pass.
 
-Two models can get the same score and make different mistakes. In the
-[scripted example](#compare-two-runs-offline), each gets two colors right.
+[Replay 60 cards](#field-cards) · [Install](#install) · [Shapes demo](#try-it-offline) · [Compare runs](#compare-two-runs-offline) · [Analyze performance](#analyze-performance-offline) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
 
-| Image | Expected | Baseline | Candidate | Change |
-|---|---|---|---|---|
-| 001 | Red | Blue | Red | Gain |
-| 002 | Green | Green | Red | Regression |
-| 003 | Blue | Blue | Blue | Both correct |
+## Field Cards
 
-These answers are synthetic. Run the example without a model or API key.
+Two vision models read the same ten synthetic invoices. Both got every
+total right. One misread three invoice IDs. On [card 004](examples/fieldcards/004.png),
+it read the `5` in `R503` as an `S`.
 
-[Install](#install) · [Try it offline](#try-it-offline) · [Compare runs](#compare-two-runs-offline) · [Analyze performance](#analyze-performance-offline) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
+| Source | Invoice ID | Total |
+|---|---|---|
+| Printed on the invoice | `R503` | `58.00` |
+| [Gemma 4 12B Q4 on llama.cpp](docs/reports/fieldcards/documents-gemma.json) | `R503` | `58.00` |
+| [GPT-5.4 mini via Nous Portal](docs/reports/fieldcards/documents-nous.json) | **`RS03`** | `58.00` |
+
+### Replay all 60 cards
+
+Start in a fresh directory on macOS or Linux with Git and Python 3.11+.
+If you have the latest `main`, run only the last line from the repository
+root. If `python3` is older, use `python3.11` or newer.
+
+```sh
+git clone --depth 1 https://github.com/piskooooo/vlm-eval.git
+cd vlm-eval
+PYTHONPATH=src python3 -B examples/replay_fieldcards.py
+```
+
+Look for `6 comparisons matched across 60 cards.` The checkout includes
+the images, labels and saved answers. You can replay them offline without
+installing vlm-eval, downloading a model or using an API key. The replay
+script was added after v0.6.0.
+
+[Share your result in issue #1](https://github.com/piskooooo/vlm-eval/issues/1).
+Did the counts match? If you got stuck, which step was it?
+
+### Explore the results
+
+Across [six tasks](examples/fieldcards/README.md), Gemma scored 115/118
+fields and GPT-5.4 mini scored 112/118. The second run corrected three
+errors and introduced six. The systems used different settings, so the
+[full comparison](docs/fieldcards.md) describes these runs only.
+
+- [Export the ten invoice results to CSV](https://huggingface.co/datasets/piskooooo/fcf-vlm-eval#inspect-the-ten-invoices) using the saved answers.
+- [Browse all 60 images and labels](https://huggingface.co/datasets/piskooooo/fcf-vlm-eval) on Hugging Face.
+- [Try your own image](#one-real-evaluation-with-your-own-image) with [the CLI installed](#install) and an Ollama vision model running locally.
 
 Maintained by Arthur Pisko Jr. at [Fat Cat Finance](https://fatcat.finance/).
 [MIT licensed](LICENSE). Python 3.11+ with no third-party runtime dependencies.
@@ -28,32 +60,6 @@ Three-image live smoke evaluations passed using
 [Gemma 4 on llama.cpp](docs/live-evaluation-2026-10-30.md) and
 [OpenAI GPT-5.4 mini](docs/openai-live-evaluation-2026-10-30.md).
 Ollama remains mock-tested only. These are not general accuracy claims.
-
-## Field Cards
-
-[Replay the 60-image comparison](docs/fieldcards.md) from saved answers. Gemma 4
-12B Q4 scored 115/118 fields and GPT-5.4 mini via Nous scored 112/118.
-The second system corrected three errors and introduced six. One card
-accounts for two of those regressions.
-
-From the root of the current checkout, verify all six comparisons with
-Python 3.11 or newer. This requires no installation, makes no model calls
-and writes no files.
-
-```sh
-PYTHONPATH=src python3 -B examples/replay_fieldcards.py
-```
-
-The [Hugging Face dataset](https://huggingface.co/datasets/piskooooo/fcf-vlm-eval)
-contains the images and labels. The checkout includes those inputs and the
-saved predictions, so no separate download is needed.
-
-[Try 60 synthetic images](examples/fieldcards/README.md) across six tasks.
-Extract invoice fields, identify objects, read signs, count shapes, compare
-positions or test null handling. Each ten-image set has its own prompt and
-labels. Validation runs offline.
-
-![Example sign reading CEDAR and B-704](examples/fieldcards/021.png)
 
 ## Scope and supported interface
 
@@ -205,6 +211,15 @@ retain the digest without copying hardware labels. A match cannot verify the
 declared facts, authenticate a report or guarantee deterministic output.
 
 ## Compare two runs offline
+
+Both scripted runs get two colors right, but they miss different images.
+You can reproduce this example without a model or API key.
+
+| Image | Expected | Baseline | Candidate | Change |
+|---|---|---|---|---|
+| 001 | Red | Blue | Red | Gain |
+| 002 | Green | Green | Red | Regression |
+| 003 | Blue | Blue | Blue | Both correct |
 
 Use `compare DATASET BASELINE CANDIDATE --by model|prompt|configuration --out NEW_FILE`.
 Supply the baseline dataset with its images and two original v1 run reports.
