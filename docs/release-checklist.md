@@ -50,7 +50,8 @@ Both initial updates were verified on `main` at publication.
 ## Follow-up
 
 - [x] Test other Python versions on Ubuntu in the offline workflow.
-- [ ] Review package-name availability before any package-index publication.
 - [x] Publish versioned GitHub releases.
 - [x] One separately authorized OpenAI live run completed and was documented.
       The owner authorized publication of this evidence; additional paid runs are not authorized.
+
+Current follow-up work is tracked in [TODO.md](TODO.md).

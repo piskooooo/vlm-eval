@@ -2,7 +2,7 @@
 
 A useful first contribution is a reproducible case where an answer gets an
 unexpected score. You can also [report a bug or propose a change](https://github.com/piskooooo/vlm-eval/issues/new/choose)
-without writing code. See the [roadmap](ROADMAP.md) for open questions.
+without writing code. See [docs/TODO.md](docs/TODO.md) for open questions.
 
 ## Run the offline checks
 

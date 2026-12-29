@@ -10,6 +10,8 @@ for another inference pass.
 
 [Replay 60 cards](#field-cards) · [Install](#install) · [Shapes demo](#try-it-offline) · [Compare runs](#compare-two-runs-offline) · [Analyze performance](#analyze-performance-offline) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
 
+Project tasks are tracked in [docs/TODO.md](docs/TODO.md).
+
 ## Field Cards
 
 Two vision models read the same ten synthetic invoices. Both got every
